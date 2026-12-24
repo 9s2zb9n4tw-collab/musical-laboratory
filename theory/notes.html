@@ -3,182 +3,101 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ноты и музыкальная грамота — Музыкальная лаборатория</title>
+<title>Теория музыки. 1 класс — Музыкальная лаборатория</title>
 <style>
 :root {
-  --bg: #f8f5ef;
-  --navy: #17233c;
-  --text: #1d2942;
-  --gold: #c59b4a;
-  --white: #fffefa;
-  --muted: #737b89;
+  --bg:#f8f5ef;
+  --navy:#17233c;
+  --text:#1d2942;
+  --gold:#c59b4a;
+  --white:#fffefa;
+  --muted:#747b88;
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-  line-height: 1.7;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;line-height:1.7
 }
-header {
-  background: var(--navy);
-  color: white;
-  padding: 22px 6%;
+header{background:var(--navy);color:white;padding:22px 6%}
+header a{color:#ead9b5;text-decoration:none}
+.logo{font:23px Georgia,serif;margin-bottom:10px}
+main{max-width:1050px;margin:auto;padding:32px 20px 65px}
+h1,h2,h3{font-family:Georgia,serif;color:var(--navy);line-height:1.3}
+h1{font-size:clamp(30px,5vw,46px);margin:8px 0}
+h2{font-size:27px;margin:42px 0 18px}
+h3{font-size:19px}
+.hero{
+  background:var(--navy);color:white;padding:32px;
+  border-radius:22px;margin-bottom:25px
 }
-header a {
-  color: #ead9b5;
-  text-decoration: none;
+.hero h1{color:white}
+.hero p{color:#e6e2d9}
+.eyebrow{color:#e4c47f;font-size:13px;font-weight:bold;letter-spacing:1px}
+.card{
+  background:var(--white);border:1px solid #e9e1d5;
+  border-radius:17px;padding:20px;margin:14px 0;
+  box-shadow:0 4px 14px #17233c08
 }
-.logo {
-  font-family: Georgia, serif;
-  font-size: 23px;
-  margin-bottom: 12px;
+.rule-number{
+  color:#a47b32;font-size:13px;font-weight:bold;
+  letter-spacing:1px;text-transform:uppercase
 }
-nav { font-size: 14px; }
-main {
-  max-width: 1050px;
-  margin: auto;
-  padding: 35px 20px 70px;
+.rule-title{font:21px Georgia,serif;color:var(--navy);margin:4px 0 10px}
+.toc a{
+  display:block;padding:7px 10px;color:var(--navy);
+  text-decoration:none;border-bottom:1px solid #eee6d9
 }
-h1, h2, h3 {
-  font-family: Georgia, serif;
-  color: var(--navy);
-  line-height: 1.3;
+.toc a:hover{color:#a47b32}
+.note{
+  background:#f0eadf;border-left:4px solid var(--gold);
+  border-radius:8px;padding:14px 17px;margin:15px 0
 }
-h1 { font-size: clamp(30px, 5vw, 46px); }
-h2 {
-  font-size: 27px;
-  margin-top: 45px;
-  border-bottom: 2px solid #e6d7b8;
-  padding-bottom: 10px;
+.remember{
+  background:var(--navy);color:white;padding:17px 20px;
+  border-radius:13px;margin:17px 0
 }
-h3 { font-size: 20px; }
-p { margin: 10px 0; }
-.hero {
-  background: var(--navy);
-  color: white;
-  padding: 35px;
-  border-radius: 22px;
-  margin-bottom: 28px;
+.remember strong{color:#e7c77f}
+.tag{
+  display:inline-block;background:#f2e7d0;color:#795b27;
+  border-radius:20px;padding:3px 11px;font-size:12px;
+  font-weight:bold
 }
-.hero h1 { color: white; margin: 8px 0; }
-.hero p { color: #e8e4dc; }
-.label {
-  color: var(--gold);
-  font-weight: bold;
-  font-size: 13px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+table{
+  width:100%;border-collapse:collapse;background:white;
+  border-radius:12px;overflow:hidden;margin:15px 0
 }
-.classes {
-  display: inline-block;
-  background: #f2e7d0;
-  color: #795b27;
-  border-radius: 20px;
-  padding: 4px 12px;
-  font-size: 13px;
-  font-weight: bold;
-  margin: 5px 0;
+th,td{border:1px solid #e9e1d5;padding:11px;text-align:left}
+th{background:var(--navy);color:white}
+tr:nth-child(even){background:#faf7f1}
+.symbol{font:36px Georgia,serif;color:var(--navy)}
+.keyboard{
+  display:flex;gap:3px;max-width:500px;margin:18px auto;
+  height:105px
 }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 15px;
+.key{
+  flex:1;background:white;border:1px solid #aaa;
+  border-radius:0 0 6px 6px;position:relative
 }
-.card {
-  background: var(--white);
-  border: 1px solid #ebe4d8;
-  border-radius: 17px;
-  padding: 20px;
-  box-shadow: 0 4px 14px #17233c08;
+.key.black{
+  background:var(--navy);height:62%;flex:0 0 7%;
+  margin:0 -4%;z-index:2;border:0;border-radius:0 0 4px 4px
 }
-.card h3 { margin-top: 0; }
-.card a { color: var(--navy); }
-.toc a {
-  display: block;
-  padding: 8px 12px;
-  color: var(--navy);
-  text-decoration: none;
-  border-bottom: 1px solid #eee6d9;
+.staff{
+  height:105px;position:relative;
+  background:repeating-linear-gradient(to bottom,
+  transparent 0,transparent 19px,#25334b 20px,#25334b 21px);
+  margin:18px 0
 }
-.toc a:hover { color: #a47b32; }
-.example {
-  background: #f0eadf;
-  border-left: 4px solid var(--gold);
-  padding: 15px 18px;
-  border-radius: 8px;
-  margin: 18px 0;
-}
-.remember {
-  background: #17233c;
-  color: white;
-  padding: 18px 22px;
-  border-radius: 13px;
-  margin: 18px 0;
-}
-.remember strong { color: #e7c77f; }
-.staff {
-  background: white;
-  border-radius: 12px;
-  padding: 20px;
-  margin: 15px 0;
-  overflow: hidden;
-}
-.staff-lines {
-  height: 105px;
-  position: relative;
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0px,
-    transparent 19px,
-    #25334b 20px,
-    #25334b 21px
-  );
-  margin: 12px 0;
-}
-.staff-note {
-  position: absolute;
-  font-size: 27px;
-  color: #17233c;
-  line-height: 1;
-}
-table {
-  border-collapse: collapse;
-  width: 100%;
-  background: white;
-  border-radius: 12px;
-  overflow: hidden;
-  margin: 15px 0;
-}
-th, td {
-  border: 1px solid #e9e1d5;
-  padding: 12px;
-  text-align: left;
-}
-th {
-  background: #17233c;
-  color: white;
-}
-tr:nth-child(even) { background: #faf7f1; }
-.big-symbol {
-  font-family: Georgia, serif;
-  font-size: 38px;
-  color: var(--navy);
-}
-footer {
-  text-align: center;
-  background: var(--navy);
-  color: #e8e4dc;
-  padding: 25px;
-}
-footer a { color: #e7c77f; }
-@media(max-width:600px) {
-  main { padding: 22px 14px 50px; }
-  .hero { padding: 25px 20px; }
-  h2 { font-size: 23px; }
-  th, td { padding: 8px; font-size: 14px; }
+.staff .dot{position:absolute;font-size:25px;line-height:1;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+footer{text-align:center;background:var(--navy);color:#e8e4dc;padding:25px}
+footer a{color:#e7c77f}
+@media(max-width:600px){
+ main{padding:22px 14px 45px}
+ .hero{padding:23px 19px}
+ h2{font-size:23px}
+ th,td{padding:8px;font-size:13px}
 }
 </style>
 </head>
@@ -186,281 +105,540 @@ footer a { color: #e7c77f; }
 
 <header>
   <div class="logo">🎵   Музыкальная лаборатория</div>
-  <nav>
-    <a href="../index.html">← На главную</a>
-    &nbsp; / &nbsp; Теория музыки
-  </nav>
+  <a href="../index.html">← На главную</a> / Теория музыки / 1 класс
 </header>
 
 <main>
-
 <section class="hero">
-  <div class="label">Электронный справочник · 1–8 классы</div>
-  <h1>Ноты и музыкальная грамота</h1>
-  <p>Основы музыкального языка: от первых нот до сложных ритмических и нотных обозначений.</p>
+  <div class="eyebrow">Электронный справочник · Сольфеджио</div>
+  <h1>Теория музыки. 1 класс</h1>
+  <p>Основные понятия музыкальной грамоты, устройство клавиатуры, нотная запись, лад, метр, ритм и выразительные средства музыки.</p>
+  <span class="tag">55 учебных тем</span>
 </section>
 
 <section class="card toc">
-  <h2 style="margin-top:0">Содержание</h2>
-  <a href="#staff">1. Нотный стан</a>
-  <a href="#clefs">2. Музыкальные ключи</a>
-  <a href="#notes">3. Названия нот и их расположение</a>
-  <a href="#octaves">4. Октавы</a>
-  <a href="#duration">5. Длительности нот</a>
-  <a href="#rests">6. Паузы</a>
-  <a href="#dots">7. Точка, лига и фермата</a>
-  <a href="#accidentals">8. Знаки альтерации</a>
-  <a href="#meter">9. Метр и музыкальный размер</a>
-  <a href="#rhythm">10. Ритм, затакт и группировка</a>
-  <a href="#summary">11. Повторение и закрепление</a>
+<h2 style="margin-top:0">Содержание</h2>
+<a href="#part1">1. Клавиатура и нотная запись</a>
+<a href="#part2">2. Длительности, паузы и октавы</a>
+<a href="#part3">3. Лад, звукоряд и тональность</a>
+<a href="#part4">4. Метр, такт и музыкальный размер</a>
+<a href="#part5">5. Альтерация и тональности</a>
+<a href="#part6">6. Музыкальные понятия и выразительность</a>
 </section>
 
-<section id="staff">
-  <h2>1. Нотный стан</h2>
-  <span class="classes">1 класс</span>
-  <p><b>Нотный стан</b> — это система из пяти горизонтальных параллельных линий, на которых и между которыми записываются ноты.</p>
-  <div class="staff">
-    <b>Пять линеек нотного стана</b>
-    <div class="staff-lines">
-      <span class="staff-note" style="left:25%;top:70px">●</span>
-      <span class="staff-note" style="left:42%;top:49px">●</span>
-      <span class="staff-note" style="left:59%;top:28px">●</span>
-    </div>
-    <small>Ноты располагаются на линейках и между ними.</small>
-  </div>
-  <div class="remember">
-    <strong>Запомни!</strong><br>
-    Линейки нотного стана считают снизу вверх. Всего их пять.
-    Для записи звуков выше или ниже стана используются добавочные линейки.
-  </div>
-</section>
+<h2 id="part1">I. Клавиатура и нотная запись</h2>
 
-<section id="clefs">
-  <h2>2. Музыкальные ключи</h2>
-  <span class="classes">1–2 классы</span>
-  <div class="grid">
-    <div class="card">
-      <div class="big-symbol">𝄞</div>
-      <h3>Скрипичный ключ</h3>
-      <p>Указывает положение ноты соль первой октавы на второй линейке снизу.</p>
-    </div>
-    <div class="card">
-      <div class="big-symbol">𝄢</div>
-      <h3>Басовый ключ</h3>
-      <p>Указывает положение ноты фа малой октавы на второй линейке сверху.</p>
-    </div>
-  </div>
-  <div class="example">
-    Ключ ставится в начале нотной строки. Он помогает определить высоту всех записанных нот.
-  </div>
-</section>
+<div class="card">
+<div class="rule-number">Правило 1</div>
+<div class="rule-title">Клавиатура</div>
+<p>Клавиатура представляет собой ряд расположенных друг за другом чёрных и белых клавиш музыкального инструмента. Каждая клавиша соответствует определённому звуку.</p>
+<div class="keyboard">
+<div class="key"></div><div class="key black"></div><div class="key"></div>
+<div class="key black"></div><div class="key"></div><div class="key"></div>
+<div class="key black"></div><div class="key"></div><div class="key black"></div>
+<div class="key"></div><div class="key black"></div><div class="key"></div>
+</div>
+</div>
 
-<section id="notes">
-  <h2>3. Названия нот и их расположение</h2>
-  <span class="classes">1 класс</span>
-  <p>В музыке используется семь основных названий нот:</p>
-  <div class="grid">
-    <div class="card"><h3>До</h3><span class="big-symbol">C</span></div>
-    <div class="card"><h3>Ре</h3><span class="big-symbol">D</span></div>
-    <div class="card"><h3>Ми</h3><span class="big-symbol">E</span></div>
-    <div class="card"><h3>Фа</h3><span class="big-symbol">F</span></div>
-    <div class="card"><h3>Соль</h3><span class="big-symbol">G</span></div>
-    <div class="card"><h3>Ля</h3><span class="big-symbol">A</span></div>
-    <div class="card"><h3>Си</h3><span class="big-symbol">B</span></div>
-  </div>
-  <p>После ноты си последовательность названий повторяется с новой октавы.</p>
-  <div class="remember">
-    <strong>Запомни!</strong><br>
-    До — ре — ми — фа — соль — ля — си — до.
-  </div>
-</section>
+<div class="card">
+<div class="rule-number">Правило 2</div>
+<div class="rule-title">Регистр</div>
+<p>Регистром называют группу звуков, объединённых сходным характером звучания.</p>
+<div class="grid">
+<div class="note"><b>Нижний</b><br>Низкие звуки</div>
+<div class="note"><b>Средний</b><br>Звуки средней высоты</div>
+<div class="note"><b>Верхний (высокий)</b><br>Высокие звуки</div>
+</div>
+<p>Выделяют три основных регистра: нижний, средний и верхний.</p>
+</div>
 
-<section id="octaves">
-  <h2>4. Октавы</h2>
-  <span class="classes">1–2 классы</span>
-  <p>Октава — это расстояние между двумя звуками с одинаковым названием, но разной высотой.</p>
-  <table>
-    <tr><th>Название</th><th>Расположение</th></tr>
-    <tr><td>Субконтроктава</td><td>Самый низкий регистр фортепиано</td></tr>
-    <tr><td>Контроктава</td><td>Низкий регистр</td></tr>
-    <tr><td>Большая октава</td><td>Низкий регистр</td></tr>
-    <tr><td>Малая октава</td><td>Ниже первой</td></tr>
-    <tr><td>Первая октава</td><td>Средний регистр</td></tr>
-    <tr><td>Вторая октава</td><td>Выше первой</td></tr>
-    <tr><td>Третья октава</td><td>Высокий регистр</td></tr>
-    <tr><td>Четвёртая октава</td><td>Очень высокий регистр</td></tr>
-    <tr><td>Пятая октава</td><td>Самые высокие звуки фортепиано</td></tr>
-  </table>
-</section>
+<div class="card">
+<div class="rule-number">Правило 3</div>
+<div class="rule-title">Нота</div>
+<p>Нота — условный графический знак, с помощью которого записывают музыкальный звук.</p>
+<p>Основных названий нот семь:</p>
+<div class="grid">
+<div class="note"><b>До</b></div><div class="note"><b>Ре</b></div>
+<div class="note"><b>Ми</b></div><div class="note"><b>Фа</b></div>
+<div class="note"><b>Соль</b></div><div class="note"><b>Ля</b></div>
+<div class="note"><b>Си</b></div>
+</div>
+</div>
 
-<section id="duration">
-  <h2>5. Длительности нот</h2>
-  <span class="classes">1–3 классы</span>
-  <p>Длительность показывает, как долго должен звучать музыкальный звук.</p>
-  <table>
-    <tr><th>Длительность</th><th>Обозначение</th><th>Равна</th></tr>
-18:06
-<tr><td>Целая</td><td>𝅝</td><td>2 половинным</td></tr>
-    <tr><td>Половинная</td><td>𝅗𝅥</td><td>2 четвертным</td></tr>
-    <tr><td>Четвертная</td><td>♩</td><td>2 восьмым</td></tr>
-    <tr><td>Восьмая</td><td>♪</td><td>2 шестнадцатым</td></tr>
-    <tr><td>Шестнадцатая</td><td>𝅘𝅥𝅯</td><td>2 тридцать вторым</td></tr>
-  </table>
-  <div class="example">
-    Например: одна половинная нота равна двум четвертным, четырём восьмым или восьми шестнадцатым.
-  </div>
-  <div class="remember">
-    <strong>Запомни!</strong><br>
-    Каждая следующая меньшая длительность в два раза короче предыдущей.
-  </div>
-</section>
+<div class="card">
+<div class="rule-number">Правило 4</div>
+<div class="rule-title">Нотный стан (нотоносец)</div>
+<p>Нотный стан состоит из пяти горизонтальных линеек. Ноты записываются непосредственно на линейках и в промежутках между ними.</p>
+<div class="staff">
+<span class="dot" style="left:25%;top:67px">●</span>
+<span class="dot" style="left:45%;top:46px">●</span>
+<span class="dot" style="left:65%;top:25px">●</span>
+</div>
+<div class="remember"><strong>Запомни:</strong><br>На нотном стане пять линеек. Счёт линеек ведётся снизу вверх.</div>
+</div>
 
-<section id="rests">
-  <h2>6. Паузы</h2>
-  <span class="classes">1–3 классы</span>
-  <p><b>Пауза</b> — знак временного прекращения звучания.</p>
-  <table>
-    <tr><th>Пауза</th><th>Длительность</th></tr>
-    <tr><td>Пауза целая</td><td>4 четверти</td></tr>
-    <tr><td>Пауза половинная</td><td>2 четверти</td></tr>
-    <tr><td>Пауза четвертная</td><td>1 четверть</td></tr>
-    <tr><td>Пауза восьмая</td><td>1/2 четверти</td></tr>
-    <tr><td>Пауза шестнадцатая</td><td>1/4 четверти</td></tr>
-  </table>
-  <div class="remember">
-    <strong>Запомни!</strong><br>
-    Пауза имеет такую же длительность, как соответствующая ей нота, но обозначает тишину.
-  </div>
-</section>
+<div class="card">
+<div class="rule-number">Правило 5</div>
+<div class="rule-title">Скрипичный ключ</div>
+<p>Скрипичный ключ, или ключ ноты соль, обозначает положение ноты соль первой октавы на второй линейке нотного стана.</p>
+<p>Он используется для записи музыки среднего и высокого регистров и ставится в начале нотной строки.</p>
+<div class="symbol">𝄞</div>
+</div>
 
-<section id="dots">
-  <h2>7. Точка, лига и фермата</h2>
-  <span class="classes">2–4 классы</span>
-  <div class="card">
-    <h3>Точка справа от ноты</h3>
-    <p>Увеличивает длительность ноты на половину её первоначальной длительности.</p>
-    <p>Пример: четвертная с точкой равна четверти + восьмой.</p>
-  </div>
-  <div class="card">
-    <h3>Лига</h3>
-    <p>Лига увеличения соединяет две ноты одинаковой высоты и объединяет их длительности.</p>
-  </div>
-  <div class="card">
-    <h3>Фермата</h3>
-    <p>Знак, указывающий на необходимость продлить звучание ноты или паузы по музыкальному смыслу.</p>
-  </div>
-</section>
+<div class="card">
+<div class="rule-number">Правило 6</div>
+<div class="rule-title">Расположение нот первой октавы на нотном стане</div>
+<table>
+<tr><th>Нота</th><th>Место записи</th></tr>
+<tr><td>До</td><td>На нижней добавочной линейке</td></tr>
+<tr><td>Ре</td><td>Под первой линейкой</td></tr>
+<tr><td>Ми</td><td>На первой линейке</td></tr>
+<tr><td>Фа</td><td>Между первой и второй линейками</td></tr>
+<tr><td>Соль</td><td>На второй линейке</td></tr>
+<tr><td>Ля</td><td>Между второй и третьей линейками</td></tr>
+<tr><td>Си</td><td>На третьей линейке</td></tr>
+</table>
+</div>
 
-<section id="accidentals">
-  <h2>8. Знаки альтерации</h2>
-  <span class="classes">2–4 классы</span>
-  <p>Знаки альтерации изменяют высоту звука.</p>
-  <div class="grid">
-    <div class="card">
-      <div class="big-symbol">♯</div>
-      <h3>Диез</h3>
-      <p>Повышает звук на полутон.</p>
-    </div>
-    <div class="card">
-      <div class="big-symbol">♭</div>
-      <h3>Бемоль</h3>
-      <p>Понижает звук на полутон.</p>
-    </div>
-    <div class="card">
-      <div class="big-symbol">♮</div>
-      <h3>Бекар</h3>
-      <p>Отменяет действие диеза или бемоля.</p>
-    </div>
-    <div class="card">
-      <div class="big-symbol">𝄪</div>
-      <h3>Дубль-диез</h3>
-      <p>Повышает звук на два полутона.</p>
-    </div>
-    <div class="card">
-      <div class="big-symbol">𝄫</div>
-      <h3>Дубль-бемоль</h3>
-      <p>Понижает звук на два полутона.</p>
-    </div>
-  </div>
-  <div class="example">
-    Знаки бывают ключевыми и случайными. Ключевые записываются после ключа, случайные — перед соответствующей нотой.
-  </div>
-</section>
+<h2 id="part2">II. Длительности, паузы и октавы</h2>
 
-<section id="meter">
-  <h2>9. Метр и музыкальный размер</h2>
-  <span class="classes">2–4 классы</span>
-  <p><b>Метр</b> — закономерное чередование сильных и слабых долей.</p>
-  <p><b>Музыкальный размер</b> показывает количество долей в такте и их длительность.</p>
-  <table>
-    <tr><th>Размер</th><th>Объяснение</th></tr>
-    <tr><td>2/4</td><td>Две четвертные доли в такте</td></tr>
-    <tr><td>3/4</td><td>Три четвертные доли в такте</td></tr>
-    <tr><td>4/4</td><td>Четыре четвертные доли в такте</td></tr>
-    <tr><td>3/8</td><td>Три восьмые доли в такте</td></tr>
-    <tr><td>6/8</td><td>Шесть восьмых долей в такте</td></tr>
-  </table>
-  <div class="remember">
-    <strong>Запомни!</strong><br>
-    Верхняя цифра показывает количество долей, нижняя — длительность, принимаемую за одну долю.
-  </div>
-</section>
+<div class="card">
+<div class="rule-number">Правило 7</div>
+<div class="rule-title">Длительности музыкальных звуков</div>
+<p>Длительность ноты показывает, как долго продолжается звучание соответствующего звука.</p>
+<table>
+<tr><th>Длительность</th><th>Особенность записи</th><th>Отношение</th></tr>
+<tr><td>Целая</td><td>Незакрашенная головка без штиля</td><td>Самая продолжительная из перечисленных</td></tr>
+<tr><td>Половинная</td><td>Незакрашенная головка со штилем</td><td>Вдвое короче целой</td></tr>
+<tr><td>Четвертная</td><td>Закрашенная головка со штилем</td><td>Вчетверо короче целой</td></tr>
+<tr><td>Восьмая</td><td>Закрашенная головка, штиль и один хвостик</td><td>В восемь раз короче целой</td></tr>
+<tr><td>Шестнадцатая</td><td>Закрашенная головка, штиль и два хвостика</td><td>В шестнадцать раз короче целой</td></tr>
+</table>
+<div class="note">В одной целой ноте помещаются две половинные, четыре четвертные, восемь восьмых или шестнадцать шестнадцатых.</div>
+<p>Штиль — это вертикальная палочка, присоединяемая к головке ноты. До третьей линейки включительно его обычно направляют вверх и располагают справа от головки; выше третьей линейки — вниз и слева.</p>
+</div>
 
-<section id="rhythm">
-  <h2>10. Ритм, затакт и группировка</h2>
-  <span class="classes">2–5 классы</span>
-  <div class="card">
-    <h3>Ритм</h3>
-    <p>Чередование звуков различной длительности в музыкальном произведении.</p>
-  </div>
-  <div class="card">
-    <h3>Затакт</h3>
-    <p>Неполный такт в начале музыкального произведения или его части, предшествующий первому полному такту.</p>
-  </div>
-  <div class="card">
-    <h3>Группировка длительностей</h3>
-    <p>Объединение нот в группы в соответствии с размером, метрическим строением и правилами нотной записи.</p>
-  </div>
-  <div class="example">
-    При группировке важно показывать строение такта и сильные доли. Правила записи зависят от музыкального размера.
-  </div>
-</section>
+<div class="card">
+<div class="rule-number">Правило 8</div>
+<div class="rule-title">Пауза</div>
+<p>Пауза обозначает временное отсутствие звучания. Как и ноты, паузы различаются по длительности.</p>
+<table>
+<tr><th>Вид паузы</th><th>Длительность</th><th>Особенность записи</th></tr>
+<tr><td>Целая</td><td>Как целая нота</td><td>Небольшой прямоугольник под четвёртой линейкой</td></tr>
+<tr><td>Половинная</td><td>Как половинная нота</td><td>Прямоугольник над третьей линейкой</td></tr>
+<tr><td>Четвертная</td><td>Как четвертная нота</td><td>Знак, напоминающий молнию</td></tr>
+<tr><td>Восьмая</td><td>Как восьмая нота</td><td>Знак, похожий на цифру 4 или букву ч</td></tr>
+<tr><td>Шестнадцатая</td><td>Как шестнадцатая нота</td><td>Знак с двумя элементами, похожими на букву ч</td></tr>
+</table>
+<div class="remember"><strong>Запомни:</strong><br>Каждой длительности ноты соответствует пауза такой же продолжительности.</div>
+</div>
 
-<section id="summary">
-  <h2>11. Повторение и закрепление</h2>
-  <span class="classes">1–8 классы</span>
-  <div class="grid">
-    <div class="card">
-      <h3>Интервалы</h3>
-      <p>Расстояние между двумя звуками.</p>
-      <a href="intervals.html">Перейти к теме →</a>
-    </div>
-    <div class="card">
-      <h3>Аккорды</h3>
-      <p>Созвучия из нескольких звуков.</p>
-      <a href="chords.html">Перейти к теме →</a>
-    </div>
-    <div class="card">
-      <h3>Лады и гаммы</h3>
-      <p>Организация звуков вокруг тоники.</p>
-      <a href="scales.html">Перейти к теме →</a>
-    </div>
-  </div>
-  <div class="remember">
-    <strong>Совет ученику</strong><br>
-    Изучай правила последовательно, рассматривай нотные примеры и обязательно закрепляй материал на практике.
-  </div>
-</section>
+<div class="card">
+<div class="rule-number">Правило 9</div>
+<div class="rule-title">Октава</div>
+<p>Октава — расстояние от звука до ближайшего следующего звука с таким же названием, например от одного до до следующего до.</p>
+<p>Клавиатура фортепиано разделяется на октавные участки. В учебном пособии выделены шесть полных и две неполные октавы. Каждая октава начинается и заканчивается нотой до.</p>
+<table>
+<tr><th>Расположение относительно первой октавы</th><th>Название</th></tr>
+<tr><td>Слева</td><td>Малая, большая, контроктава, субконтроктава</td></tr>
+<tr><td>В центре</td><td>Первая октава</td></tr>
+<tr><td>Справа</td><td>Вторая, третья, четвёртая октавы</td></tr>
+</table>
+<p>Четвёртая и субконтроктава представлены в пособии как неполные.</p>
+</div>
 
-<p style="color:#737b89;font-size:13px;margin-top:35px">
-Примечание: распределение тем по классам ориентировочное. Последовательность изучения может отличаться в зависимости от образовательной программы ДШИ.
+<h2 id="part3">III. Лад, звукоряд и тональность</h2>
+
+<div class="card">
+<div class="rule-number">Правило 10</div>
+<div class="rule-title">Лад</div>
+<p>Лад — организация музыкальных звуков, в которой устойчивые и неустойчивые ступени связаны с тоникой.</p>
+<p>В ладу семь ступеней. В пособии устойчивыми названы I, III и V ступени; II, IV и VI — неустойчивыми.</p>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 11</div>
+<div class="rule-title">Мажор и минор</div>
+<p>Мажор и минор — два наиболее распространённых вида лада.</p>
+<div class="grid">
+<div class="note"><b>Мажор</b><p>В пособии связан со светлым, бодрым и жизнерадостным характером музыки.</p></div>
+<div class="note"><b>Минор</b><p>В пособии связан с печальным и грустным характером музыкальных произведений.</p></div>
+</div>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 12</div>
+<div class="rule-title">Мажорный лад</div>
+<p>Мажорный лад — лад, устойчивые ступени которого образуют мажорное трезвучие.</p>
+<p>Натуральный мажор строится по следующей последовательности расстояний:</p>
+<div class="note"><b>Тон — тон — полутон — тон — тон — тон — полутон.</b></div>
+<p>Тоника мажорного лада обозначается заглавной буквой Т.</p>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 13</div>
+<div class="rule-title">Полутон</div>
+<p>Полутон — наименьшее расстояние между двумя звуками в принятой системе музыкального строя.</p>
+<div class="remember"><strong>Обозначение:</strong> 0,5 тона.</div>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 14</div>
+<div class="rule-title">Целый тон</div>
+<p>Целый тон образуется из двух полутонов.</p>
+<div class="remember"><strong>Обозначение:</strong> 1 тон.</div>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 15</div>
+<div class="rule-title">Звукоряд</div>
+<p>Звукоряд — последовательность звуков, расположенных по высоте вверх или вниз.</p>
+<p>В рассматриваемом звукоряде семь ступеней:</p>
+<table>
+<tr><th>Нота</th><td>До</td><td>Ре</td><td>Ми</td><td>Фа</td><td>Соль</td><td>Ля</td><td>Си</td></tr>
+<tr><th>Ступень</th><td>I</td><td>II</td><td>III</td><td>IV</td><td>V</td><td>VI</td><td>VII</td></tr>
+</table>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 16</div>
+<div class="rule-title">Тональность</div>
+<p>Тональность определяется высотой лада и его тоникой. Её название складывается из названия тоники и вида лада, например: до мажор.</p>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 17</div>
+<div class="rule-title">Тоника</div>
+<p>Тоника — первая ступень лада, обладающая наибольшей устойчивостью. В пособии она обозначается буквой Т.</p>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 18</div>
+<div class="rule-title">Вводные звуки</div>
+<p>Вводными называются ступени, непосредственно окружающие тонику: II и VII.</p>
+<ul>
+<li>II ступень — нисходящий вводный звук.</li>
+<li>VII ступень — восходящий вводный звук.</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 19</div>
+<div class="rule-title">Устойчивые звуки лада</div>
+<p>К устойчивым ступеням в этом правиле отнесены I, III и V ступени.</p>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 20</div>
+<div class="rule-title">Неустойчивые звуки лада</div>
+<p>Неустойчивыми называются II, IV, VI и VII ступени. Они тяготеют к ближайшим устойчивым ступеням и требуют разрешения.</p>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 21</div>
+<div class="rule-title">Гамма</div>
+<p>Гамма — последовательное движение по ступеням лада вверх или вниз от тоники до её повторения в соседней октаве.</p>
+<p>Полная гамма включает восемь ступеней, причём последняя повторяет первую на октаву выше.</p>
+<table>
+<tr><th>Ступень</th><th>Название</th></tr>
+<tr><td>I</td><td>Тоника</td></tr>
+<tr><td>II</td><td>Нисходящий вводный звук</td></tr>
+<tr><td>III</td><td>Медианта</td></tr>
+<tr><td>IV</td><td>Субдоминанта</td></tr>
+<tr><td>V</td><td>Доминанта</td></tr>
+<tr><td>VI</td><td>Субмедианта</td></tr>
+<tr><td>VII</td><td>Восходящий вводный звук</td></tr>
+</table>
+</div>
+
+<h2 id="part4">IV. Метр, такт и музыкальный размер</h2>
+
+<div class="card">
+<div class="rule-number">Правило 22</div>
+<div class="rule-title">Акцент</div>
+<p>Акцент — выделение отдельного звука в музыкальном исполнении.</p>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 23</div>
+<div class="rule-title">Сильная доля</div>
+<p>Сильной называется доля такта, на которую приходится метрическое ударение.</p>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 24</div>
+<div class="rule-title">Слабая доля</div>
+<p>Слабой называется доля, не имеющая основного метрического ударения.</p>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 25</div>
+<div class="rule-title">Такт</div>
+<p>Такт — отрезок музыкального произведения между соседними сильными долями.</p>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 26</div>
+<div class="rule-title">Тактовая черта</div>
+<p>Тактовая черта — вертикальная линия, разделяющая нотную запись на такты. Она располагается перед сильной долей следующего такта. Первая доля такта является сильной.</p>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 27</div>
+<div class="rule-title">Музыкальный размер</div>
+<p>Размер записывается двумя цифрами одна над другой в начале нотной записи после ключа.</p>
+<ul>
+<li>Верхняя цифра показывает число долей в такте.</li>
+<li>Нижняя цифра обозначает длительность, принятую за одну долю.</li>
+</ul>
+<p>Размеры делятся на простые, имеющие одну сильную долю, и сложные, в которых несколько сильных долей.</p>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 28</div>
+<div class="rule-title">Размер 2/4</div>
+<p>Простой двухдольный размер: в такте две четвертные доли. Первая доля сильная, вторая слабая.</p>
+<p>В одном такте могут быть записаны две четверти, четыре восьмые или одна половинная нота.</p>
+<div class="note"><b>Счёт:</b> раз-и — два-и.</div>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 29</div>
+<div class="rule-title">Размер 3/4</div>
+<p>Простой трёхдольный размер. В такте три доли, каждая соответствует четверти. Первая доля сильная, две следующие слабые.</p>
+<div class="note"><b>Счёт:</b> раз-и — два-и — три-и.</div>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 30</div>
+<div class="rule-title">Размер 4/4</div>
+<p>Сложный четырёхдольный размер, который можно представить как соединение двух размеров 2/4.</p>
+<p>В такте четыре четвертные доли: первая сильная, вторая слабая, третья относительно сильная, четвёртая слабая.</p>
+<div class="note"><b>Счёт:</b> раз-и — два-и — три-и — четыре-и.</div>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 31</div>
+<div class="rule-title">Затакт</div>
+<p>Затакт — неполный начальный такт произведения. Мелодия начинается со слабой доли. В конце произведения обычно находится неполный такт, который вместе с затактом образует полный такт.</p>
+</div>
+
+<h2 id="part5">V. Альтерация и тональности</h2>
+
+<div class="card">
+<div class="rule-number">Правило 32</div>
+<div class="rule-title">Нота с точкой</div>
+<p>Точка, расположенная справа от ноты, увеличивает её длительность на половину первоначального значения.</p>
+<div class="note">Например, четвертная с точкой длится столько же, сколько четвертная и восьмая вместе.</div>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 33</div>
+<div class="rule-title">Альтерация</div>
+<p>Альтерация — повышение или понижение основных ступеней звукоряда.</p>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 34</div>
+<div class="rule-title">Знаки альтерации</div>
+<p>Знаки альтерации служат для обозначения изменения высоты отдельных звуков. Они бывают ключевыми и неключевыми (случайными).</p>
+<p>В пособии рассматриваются пять основных знаков.</p>
+</div>
+
+<div class="grid">
+<div class="card">
+<div class="rule-number">Правило 35</div>
+<div class="symbol">♯</div>
+<div class="rule-title">Диез</div>
+<p>Повышает высоту звука на полутон.</p>
+</div>
+<div class="card">
+<div class="rule-number">Правило 36</div>
+<div class="symbol">♭</div>
+<div class="rule-title">Бемоль</div>
+<p>Понижает высоту звука на полутон.</p>
+</div>
+<div class="card">
+<div class="rule-number">Правило 37</div>
+<div class="symbol">♮</div>
+<div class="rule-title">Бекар</div>
+<p>Отменяет ранее действовавший диез или бемоль.</p>
+</div>
+<div class="card">
+<div class="rule-number">Правило 38</div>
+<div class="symbol">𝄪</div>
+<div class="rule-title">Дубль-диез</div>
+<p>Повышает звук на целый тон.</p>
+</div>
+<div class="card">
+<div class="rule-number">Правило 39</div>
+<div class="symbol">𝄫</div>
+<div class="rule-title">Дубль-бемоль</div>
+<p>Понижает звук на целый тон.</p>
+</div>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 40</div>
+<div class="rule-title">Ключевые знаки альтерации</div>
+<p>Ключевые знаки записываются после музыкального ключа. В рамках тональности они сохраняют своё действие на протяжении произведения, если не отменены специальным знаком.</p>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 41</div>
+<div class="rule-title">Неключевые знаки альтерации</div>
+<p>Случайные знаки ставятся непосредственно перед нотой. В рамках правил данного пособия их действие распространяется на соответствующий звук до конца такта.</p>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 42</div>
+<div class="rule-title">До мажор</div>
+<p>До мажор — мажорная тональность с тоникой до, не имеющая ключевых знаков альтерации.</p>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 43</div>
+<div class="rule-title">Соль мажор</div>
+<p>Соль мажор — мажорная тональность с тоникой соль и одним ключевым знаком: фа-диез.</p>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 44</div>
+<div class="rule-title">Ре мажор</div>
+<p>Ре мажор — мажорная тональность с тоникой ре и двумя ключевыми знаками: фа-диез и до-диез.</p>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 45</div>
+<div class="rule-title">Фа мажор</div>
+<p>Фа мажор — мажорная тональность с тоникой фа и одним ключевым знаком: си-бемоль.</p>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 46</div>
+<div class="rule-title">Минорный лад</div>
+<p>Минорный лад — лад, устойчивые ступени которого образуют минорное трезвучие. Он включает семь ступеней, а тоника обозначается строчной буквой t.</p>
+<p>Натуральный минор строится по схеме:</p>
+<div class="note"><b>Тон — полутон — тон — тон — полутон — тон — тон.</b></div>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 47</div>
+<div class="rule-title">Тоническое трезвучие</div>
+<p>Тоническое трезвучие — созвучие, составленное из трёх устойчивых ступеней лада: I, III и V. Оно строится от первой ступени — тоники.</p>
+</div>
+
+<h2 id="part6">VI. Музыкальные понятия и выразительность</h2>
+
+<div class="card">
+<div class="rule-number">Правило 48</div>
+<div class="rule-title">Транспозиция</div>
+<p>Транспозиция — перенос мелодии или музыкального произведения из одной тональности в другую при сохранении характера интервального движения и лада. Мажорную мелодию переносят в мажорную тональность, минорную — в минорную.</p>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 49</div>
+<div class="rule-title">Музыкальная фраза и цезура</div>
+<p>Музыкальная фраза — завершённая часть музыкальной мысли. При исполнении после фразы может делаться дыхание.</p>
+<p>Цезура — промежуток или граница между окончанием одной фразы и началом другой. В пособии для неё указан знак V.</p>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 50</div>
+<div class="rule-title">Реприза</div>
+<p>Реприза — знак, указывающий на повторение определённого фрагмента или части музыкального произведения.</p>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 51</div>
+<div class="rule-title">Басовый ключ</div>
+<p>Басовый ключ, или ключ ноты фа, указывает, что нота фа малой октавы записывается на четвёртой линейке нотного стана. Он применяется для записи музыки нижнего регистра.</p>
+<div class="symbol">𝄢</div>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 52</div>
+<div class="rule-title">Метр</div>
+<p>Метр — закономерное, равномерное чередование сильных и слабых долей.</p>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 53</div>
+<div class="rule-title">Ритм</div>
+<p>Ритм — последовательное чередование музыкальных звуков, различающихся или совпадающих по длительности.</p>
+</div>
+
+<div class="card">
+<div class="rule-number">Правило 54</div>
+<div class="rule-title">Темп</div>
+<p>Темп определяет скорость исполнения музыкального произведения. Основные группы темпов — медленные, умеренные и быстрые. Для обозначения темпов используются итальянские термины.</p>
+<h3>Медленные темпы</h3>
+<table>
+<tr><th>Термин</th><th>Значение</th></tr>
+<tr><td>Largo (ларго)</td><td>Широко</td></tr>
+<tr><td>Lento (ленто)</td><td>Протяжно</td></tr>
+<tr><td>Adagio (адажио)</td><td>Медленно</td></tr>
+<tr><td>Grave (гравэ)</td><td>Тяжело</td></tr>
+</table>
+<h3>Умеренные темпы</h3>
+<table>
+<tr><th>Термин</th><th>Значение</th></tr>
+<tr><td>Andante (анданте)</td><td>Спокойно, не спеша</td></tr>
+<tr><td>Moderato (модерато)</td><td>Умеренно</td></tr>
+<tr><td>Sostenuto (состенуто)</td><td>Сдержанно</td></tr>
+<tr><td>Allegretto (аллегретто)</td><td>Оживлённо</td></tr>
+</table>
+<h3>Быстрые темпы</h3>
+<table>
+<tr><th>Термин</th><th>Значение</th></tr>
+<tr><td>Allegro (аллегро)</td><td>Скоро</td></tr>
+<tr><td>Vivo (виво)</td><td>Живо</td></tr>
+<tr><td>Presto (престо)</td><td>Быстро</td></tr>
+</table>
+<div class="note">
+<strong>Дополнительные обозначения:</strong>
+<ul>
+<li>molto — очень;</li>
+<li>assai — весьма;</li>
+<li>non troppo — не слишком;</li>
+<li>più mosso — более подвижно.</li>
+</ul>
+</div>
+</div>
+<div class="card">
+<div class="rule-number">Правило 55</div>
+<div class="rule-title">Динамические оттенки</div>
+<p>Динамические оттенки показывают степень громкости музыкального звучания. Они обозначаются специальными словами и буквенными знаками.</p>
+<table>
+<tr><th>Обозначение</th><th>Значение</th></tr>
+<tr><td>Forte (f)</td><td>Громко</td></tr>
+<tr><td>Fortissimo (ff)</td><td>Очень громко</td></tr>
+<tr><td>Forte fortissimo (fff)</td><td>Очень-очень громко</td></tr>
+<tr><td>Mezzo forte (mf)</td><td>Средне громко</td></tr>
+<tr><td>Piano (p)</td><td>Тихо</td></tr>
+<tr><td>Pianissimo (pp)</td><td>Очень тихо</td></tr>
+<tr><td>Piano pianissimo (ppp)</td><td>Очень-очень тихо</td></tr>
+<tr><td>Mezzo piano (mp)</td><td>Средне тихо</td></tr>
+<tr><td>Sforzando (sf)</td><td>С акцентом, внезапно громко</td></tr>
+<tr><td>Crescendo</td><td>Постепенно усиливая звучание</td></tr>
+<tr><td>Diminuendo</td><td>Постепенно ослабляя звучание</td></tr>
+</table>
+</div>
+
+<div class="remember">
+<strong>Материал для повторения</strong><br>
+В этом разделе собраны 55 тем первого класса. Используй оглавление, чтобы быстро переходить к нужному правилу, и повторяй материал последовательно.
+</div>
+
+<p style="color:var(--muted);font-size:13px;margin-top:35px">
+Материал подготовлен по разделу «1 класс» учебно-методического пособия А. Н. Халимовой «Правила по предмету “Сольфеджио”. 1–8 (9) классы». Формулировки изложены в адаптированном виде для электронного справочника.
 </p>
 
 </main>
 
 <footer>
-  🎵   Музыкальная лаборатория<br>
-  <a href="../index.html">Вернуться на главную страницу</a>
+🎵   Музыкальная лаборатория<br>
+<a href="../index.html">Вернуться на главную</a>
 </footer>
 
 </body>
