@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ноты и музыкальная грамота — Музыкальная лаборатория</title>
+<style>
+:root {
+  --bg: #f8f5ef;
+  --navy: #17233c;
+  --text: #1d2942;
+  --gold: #c59b4a;
+  --white: #fffefa;
+  --muted: #737b89;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+}
+header {
+  background: var(--navy);
+  color: white;
+  padding: 22px 6%;
+}
+header a {
+  color: #ead9b5;
+  text-decoration: none;
+}
+.logo {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+nav { font-size: 14px; }
+main {
+  max-width: 1050px;
+  margin: auto;
+  padding: 35px 20px 70px;
+}
+h1, h2, h3 {
+  font-family: Georgia, serif;
+  color: var(--navy);
+  line-height: 1.3;
+}
+h1 { font-size: clamp(30px, 5vw, 46px); }
+h2 {
+  font-size: 27px;
+  margin-top: 45px;
+  border-bottom: 2px solid #e6d7b8;
+  padding-bottom: 10px;
+}
+h3 { font-size: 20px; }
+p { margin: 10px 0; }
+.hero {
+  background: var(--navy);
+  color: white;
+  padding: 35px;
+  border-radius: 22px;
+  margin-bottom: 28px;
+}
+.hero h1 { color: white; margin: 8px 0; }
+.hero p { color: #e8e4dc; }
+.label {
+  color: var(--gold);
+  font-weight: bold;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.classes {
+  display: inline-block;
+  background: #f2e7d0;
+  color: #795b27;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 5px 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+.card {
+  background: var(--white);
+  border: 1px solid #ebe4d8;
+  border-radius: 17px;
+  padding: 20px;
+  box-shadow: 0 4px 14px #17233c08;
+}
+.card h3 { margin-top: 0; }
+.card a { color: var(--navy); }
+.toc a {
+  display: block;
+  padding: 8px 12px;
+  color: var(--navy);
+  text-decoration: none;
+  border-bottom: 1px solid #eee6d9;
+}
+.toc a:hover { color: #a47b32; }
+.example {
+  background: #f0eadf;
+  border-left: 4px solid var(--gold);
+  padding: 15px 18px;
+  border-radius: 8px;
+  margin: 18px 0;
+}
+.remember {
+  background: #17233c;
+  color: white;
+  padding: 18px 22px;
+  border-radius: 13px;
+  margin: 18px 0;
+}
+.remember strong { color: #e7c77f; }
+.staff {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 15px 0;
+  overflow: hidden;
+}
+.staff-lines {
+  height: 105px;
+  position: relative;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 19px,
+    #25334b 20px,
+    #25334b 21px
+  );
+  margin: 12px 0;
+}
+.staff-note {
+  position: absolute;
+  font-size: 27px;
+  color: #17233c;
+  line-height: 1;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+th, td {
+  border: 1px solid #e9e1d5;
+  padding: 12px;
+  text-align: left;
+}
+th {
+  background: #17233c;
+  color: white;
+}
+tr:nth-child(even) { background: #faf7f1; }
+.big-symbol {
+  font-family: Georgia, serif;
+  font-size: 38px;
+  color: var(--navy);
+}
+footer {
+  text-align: center;
+  background: var(--navy);
+  color: #e8e4dc;
+  padding: 25px;
+}
+footer a { color: #e7c77f; }
+@media(max-width:600px) {
+  main { padding: 22px 14px 50px; }
+  .hero { padding: 25px 20px; }
+  h2 { font-size: 23px; }
+  th, td { padding: 8px; font-size: 14px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🎵   Музыкальная лаборатория</div>
+  <nav>
+    <a href="../index.html">← На главную</a>
+    &nbsp; / &nbsp; Теория музыки
+  </nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="label">Электронный справочник · 1–8 классы</div>
+  <h1>Ноты и музыкальная грамота</h1>
+  <p>Основы музыкального языка: от первых нот до сложных ритмических и нотных обозначений.</p>
+</section>
+
+<section class="card toc">
+  <h2 style="margin-top:0">Содержание</h2>
+  <a href="#staff">1. Нотный стан</a>
+  <a href="#clefs">2. Музыкальные ключи</a>
+  <a href="#notes">3. Названия нот и их расположение</a>
+  <a href="#octaves">4. Октавы</a>
+  <a href="#duration">5. Длительности нот</a>
+  <a href="#rests">6. Паузы</a>
+  <a href="#dots">7. Точка, лига и фермата</a>
+  <a href="#accidentals">8. Знаки альтерации</a>
+  <a href="#meter">9. Метр и музыкальный размер</a>
+  <a href="#rhythm">10. Ритм, затакт и группировка</a>
+  <a href="#summary">11. Повторение и закрепление</a>
+</section>
+
+<section id="staff">
+  <h2>1. Нотный стан</h2>
+  <span class="classes">1 класс</span>
+  <p><b>Нотный стан</b> — это система из пяти горизонтальных параллельных линий, на которых и между которыми записываются ноты.</p>
+  <div class="staff">
+    <b>Пять линеек нотного стана</b>
+    <div class="staff-lines">
+      <span class="staff-note" style="left:25%;top:70px">●</span>
+      <span class="staff-note" style="left:42%;top:49px">●</span>
+      <span class="staff-note" style="left:59%;top:28px">●</span>
+    </div>
+    <small>Ноты располагаются на линейках и между ними.</small>
+  </div>
+  <div class="remember">
+    <strong>Запомни!</strong><br>
+    Линейки нотного стана считают снизу вверх. Всего их пять.
+    Для записи звуков выше или ниже стана используются добавочные линейки.
+  </div>
+</section>
+
+<section id="clefs">
+  <h2>2. Музыкальные ключи</h2>
+  <span class="classes">1–2 классы</span>
+  <div class="grid">
+    <div class="card">
+      <div class="big-symbol">𝄞</div>
+      <h3>Скрипичный ключ</h3>
+      <p>Указывает положение ноты соль первой октавы на второй линейке снизу.</p>
+    </div>
+    <div class="card">
+      <div class="big-symbol">𝄢</div>
+      <h3>Басовый ключ</h3>
+      <p>Указывает положение ноты фа малой октавы на второй линейке сверху.</p>
+    </div>
+  </div>
+  <div class="example">
+    Ключ ставится в начале нотной строки. Он помогает определить высоту всех записанных нот.
+  </div>
+</section>
+
+<section id="notes">
+  <h2>3. Названия нот и их расположение</h2>
+  <span class="classes">1 класс</span>
+  <p>В музыке используется семь основных названий нот:</p>
+  <div class="grid">
+    <div class="card"><h3>До</h3><span class="big-symbol">C</span></div>
+    <div class="card"><h3>Ре</h3><span class="big-symbol">D</span></div>
+    <div class="card"><h3>Ми</h3><span class="big-symbol">E</span></div>
+    <div class="card"><h3>Фа</h3><span class="big-symbol">F</span></div>
+    <div class="card"><h3>Соль</h3><span class="big-symbol">G</span></div>
+    <div class="card"><h3>Ля</h3><span class="big-symbol">A</span></div>
+    <div class="card"><h3>Си</h3><span class="big-symbol">B</span></div>
+  </div>
+  <p>После ноты си последовательность названий повторяется с новой октавы.</p>
+  <div class="remember">
+    <strong>Запомни!</strong><br>
+    До — ре — ми — фа — соль — ля — си — до.
+  </div>
+</section>
+
+<section id="octaves">
+  <h2>4. Октавы</h2>
+  <span class="classes">1–2 классы</span>
+  <p>Октава — это расстояние между двумя звуками с одинаковым названием, но разной высотой.</p>
+  <table>
+    <tr><th>Название</th><th>Расположение</th></tr>
+    <tr><td>Субконтроктава</td><td>Самый низкий регистр фортепиано</td></tr>
+    <tr><td>Контроктава</td><td>Низкий регистр</td></tr>
+    <tr><td>Большая октава</td><td>Низкий регистр</td></tr>
+    <tr><td>Малая октава</td><td>Ниже первой</td></tr>
+    <tr><td>Первая октава</td><td>Средний регистр</td></tr>
+    <tr><td>Вторая октава</td><td>Выше первой</td></tr>
+    <tr><td>Третья октава</td><td>Высокий регистр</td></tr>
+    <tr><td>Четвёртая октава</td><td>Очень высокий регистр</td></tr>
+    <tr><td>Пятая октава</td><td>Самые высокие звуки фортепиано</td></tr>
+  </table>
+</section>
+
+<section id="duration">
+  <h2>5. Длительности нот</h2>
+  <span class="classes">1–3 классы</span>
+  <p>Длительность показывает, как долго должен звучать музыкальный звук.</p>
+  <table>
+    <tr><th>Длительность</th><th>Обозначение</th><th>Равна</th></tr>
+18:06
+<tr><td>Целая</td><td>𝅝</td><td>2 половинным</td></tr>
+    <tr><td>Половинная</td><td>𝅗𝅥</td><td>2 четвертным</td></tr>
+    <tr><td>Четвертная</td><td>♩</td><td>2 восьмым</td></tr>
+    <tr><td>Восьмая</td><td>♪</td><td>2 шестнадцатым</td></tr>
+    <tr><td>Шестнадцатая</td><td>𝅘𝅥𝅯</td><td>2 тридцать вторым</td></tr>
+  </table>
+  <div class="example">
+    Например: одна половинная нота равна двум четвертным, четырём восьмым или восьми шестнадцатым.
+  </div>
+  <div class="remember">
+    <strong>Запомни!</strong><br>
+    Каждая следующая меньшая длительность в два раза короче предыдущей.
+  </div>
+</section>
+
+<section id="rests">
+  <h2>6. Паузы</h2>
+  <span class="classes">1–3 классы</span>
+  <p><b>Пауза</b> — знак временного прекращения звучания.</p>
+  <table>
+    <tr><th>Пауза</th><th>Длительность</th></tr>
+    <tr><td>Пауза целая</td><td>4 четверти</td></tr>
+    <tr><td>Пауза половинная</td><td>2 четверти</td></tr>
+    <tr><td>Пауза четвертная</td><td>1 четверть</td></tr>
+    <tr><td>Пауза восьмая</td><td>1/2 четверти</td></tr>
+    <tr><td>Пауза шестнадцатая</td><td>1/4 четверти</td></tr>
+  </table>
+  <div class="remember">
+    <strong>Запомни!</strong><br>
+    Пауза имеет такую же длительность, как соответствующая ей нота, но обозначает тишину.
+  </div>
+</section>
+
+<section id="dots">
+  <h2>7. Точка, лига и фермата</h2>
+  <span class="classes">2–4 классы</span>
+  <div class="card">
+    <h3>Точка справа от ноты</h3>
+    <p>Увеличивает длительность ноты на половину её первоначальной длительности.</p>
+    <p>Пример: четвертная с точкой равна четверти + восьмой.</p>
+  </div>
+  <div class="card">
+    <h3>Лига</h3>
+    <p>Лига увеличения соединяет две ноты одинаковой высоты и объединяет их длительности.</p>
+  </div>
+  <div class="card">
+    <h3>Фермата</h3>
+    <p>Знак, указывающий на необходимость продлить звучание ноты или паузы по музыкальному смыслу.</p>
+  </div>
+</section>
+
+<section id="accidentals">
+  <h2>8. Знаки альтерации</h2>
+  <span class="classes">2–4 классы</span>
+  <p>Знаки альтерации изменяют высоту звука.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="big-symbol">♯</div>
+      <h3>Диез</h3>
+      <p>Повышает звук на полутон.</p>
+    </div>
+    <div class="card">
+      <div class="big-symbol">♭</div>
+      <h3>Бемоль</h3>
+      <p>Понижает звук на полутон.</p>
+    </div>
+    <div class="card">
+      <div class="big-symbol">♮</div>
+      <h3>Бекар</h3>
+      <p>Отменяет действие диеза или бемоля.</p>
+    </div>
+    <div class="card">
+      <div class="big-symbol">𝄪</div>
+      <h3>Дубль-диез</h3>
+      <p>Повышает звук на два полутона.</p>
+    </div>
+    <div class="card">
+      <div class="big-symbol">𝄫</div>
+      <h3>Дубль-бемоль</h3>
+      <p>Понижает звук на два полутона.</p>
+    </div>
+  </div>
+  <div class="example">
+    Знаки бывают ключевыми и случайными. Ключевые записываются после ключа, случайные — перед соответствующей нотой.
+  </div>
+</section>
+
+<section id="meter">
+  <h2>9. Метр и музыкальный размер</h2>
+  <span class="classes">2–4 классы</span>
+  <p><b>Метр</b> — закономерное чередование сильных и слабых долей.</p>
+  <p><b>Музыкальный размер</b> показывает количество долей в такте и их длительность.</p>
+  <table>
+    <tr><th>Размер</th><th>Объяснение</th></tr>
+    <tr><td>2/4</td><td>Две четвертные доли в такте</td></tr>
+    <tr><td>3/4</td><td>Три четвертные доли в такте</td></tr>
+    <tr><td>4/4</td><td>Четыре четвертные доли в такте</td></tr>
+    <tr><td>3/8</td><td>Три восьмые доли в такте</td></tr>
+    <tr><td>6/8</td><td>Шесть восьмых долей в такте</td></tr>
+  </table>
+  <div class="remember">
+    <strong>Запомни!</strong><br>
+    Верхняя цифра показывает количество долей, нижняя — длительность, принимаемую за одну долю.
+  </div>
+</section>
+
+<section id="rhythm">
+  <h2>10. Ритм, затакт и группировка</h2>
+  <span class="classes">2–5 классы</span>
+  <div class="card">
+    <h3>Ритм</h3>
+    <p>Чередование звуков различной длительности в музыкальном произведении.</p>
+  </div>
+  <div class="card">
+    <h3>Затакт</h3>
+    <p>Неполный такт в начале музыкального произведения или его части, предшествующий первому полному такту.</p>
+  </div>
+  <div class="card">
+    <h3>Группировка длительностей</h3>
+    <p>Объединение нот в группы в соответствии с размером, метрическим строением и правилами нотной записи.</p>
+  </div>
+  <div class="example">
+    При группировке важно показывать строение такта и сильные доли. Правила записи зависят от музыкального размера.
+  </div>
+</section>
+
+<section id="summary">
+  <h2>11. Повторение и закрепление</h2>
+  <span class="classes">1–8 классы</span>
+  <div class="grid">
+    <div class="card">
+      <h3>Интервалы</h3>
+      <p>Расстояние между двумя звуками.</p>
+      <a href="intervals.html">Перейти к теме →</a>
+    </div>
+    <div class="card">
+      <h3>Аккорды</h3>
+      <p>Созвучия из нескольких звуков.</p>
+      <a href="chords.html">Перейти к теме →</a>
+    </div>
+    <div class="card">
+      <h3>Лады и гаммы</h3>
+      <p>Организация звуков вокруг тоники.</p>
+      <a href="scales.html">Перейти к теме →</a>
+    </div>
+  </div>
+  <div class="remember">
+    <strong>Совет ученику</strong><br>
+    Изучай правила последовательно, рассматривай нотные примеры и обязательно закрепляй материал на практике.
+  </div>
+</section>
+
+<p style="color:#737b89;font-size:13px;margin-top:35px">
+Примечание: распределение тем по классам ориентировочное. Последовательность изучения может отличаться в зависимости от образовательной программы ДШИ.
+</p>
+
+</main>
+
+<footer>
+  🎵   Музыкальная лаборатория<br>
+  <a href="../index.html">Вернуться на главную страницу</a>
+</footer>
+
+</body>
+</html>
