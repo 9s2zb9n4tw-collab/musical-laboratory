@@ -1,1 +1,552 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Теория сольфеджио — 2 класс</title>
 
+<style>
+:root {
+  --bg: #f8f5ef;
+  --navy: #17233c;
+  --text: #1d2942;
+  --gold: #c59b4a;
+  --card: #ffffff;
+  --soft: #eee8dc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+}
+
+header {
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e6dfd3;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  color: var(--navy);
+  font-weight: bold;
+}
+
+.back {
+  color: var(--navy);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+main {
+  max-width: 1050px;
+  margin: auto;
+  padding: 45px 22px 80px;
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.intro small {
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, serif;
+  color: var(--navy);
+}
+
+h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  margin: 12px 0;
+}
+
+.intro p {
+  max-width: 650px;
+  margin: auto;
+  color: #626b78;
+}
+
+.contents {
+  background: var(--soft);
+  border-radius: 22px;
+  padding: 25px 30px;
+  margin-bottom: 35px;
+}
+
+.contents h2 {
+  margin-top: 0;
+}
+
+.contents ol {
+  columns: 2;
+  padding-left: 22px;
+}
+
+.contents a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.contents a:hover {
+  color: var(--gold);
+}
+
+.topic {
+  background: var(--card);
+  border-radius: 22px;
+  padding: 28px 32px;
+  margin: 22px 0;
+  box-shadow: 0 5px 22px rgba(30, 35, 45, 0.045);
+  scroll-margin-top: 20px;
+}
+
+.topic h2 {
+  font-size: 25px;
+  margin-top: 0;
+}
+
+.topic h3 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.number {
+  color: var(--gold);
+  font-weight: bold;
+  margin-right: 8px;
+}
+
+.note {
+  background: #f8f5ef;
+  border-left: 4px solid var(--gold);
+  padding: 14px 18px;
+  border-radius: 8px;
+  margin: 18px 0;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 18px 0;
+  background: white;
+}
+
+td, th {
+  border: 1px solid #e6dfd3;
+  padding: 11px;
+  text-align: left;
+}
+
+th {
+  background: #f2ede4;
+  color: var(--navy);
+}
+
+.formula {
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  color: var(--navy);
+  padding: 15px;
+  background: #f8f5ef;
+  border-radius: 12px;
+  margin: 15px 0;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #777;
+  border-top: 1px solid #e6dfd3;
+}
+
+@media (max-width: 650px) {
+  header {
+    padding: 18px;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .contents ol {
+    columns: 1;
+  }
+
+  .topic {
+    padding: 22px 18px;
+  }
+
+  table {
+    font-size: 14px;
+  }
+
+  td, th {
+    padding: 8px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🎵   Музыкальная лаборатория</div>
+  <a class="back" href="../class-2.html">← Назад к 2 классу</a>
+</header>
+
+<main>
+
+<section class="intro">
+  <small>ТЕОРИЯ СОЛЬФЕДЖИО</small>
+  <h1>2 класс</h1>
+  <p>
+    Продолжаем изучать музыкальную грамоту.
+    Знакомимся с тональностями, ладами, интервалами
+    и основными музыкальными понятиями.
+  </p>
+</section>
+
+<section class="contents">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#t1">Гамма и ступени лада</a></li>
+    <li><a href="#t2">Тональность</a></li>
+    <li><a href="#t3">Параллельные тональности</a></li>
+    <li><a href="#t4">Одноимённые тональности</a></li>
+    <li><a href="#t5">Лад</a></li>
+    <li><a href="#t6">Мажорный лад</a></li>
+    <li><a href="#t7">Минорный лад</a></li>
+    <li><a href="#t8">Гармонический минор</a></li>
+    <li><a href="#t9">Мелодический минор</a></li>
+    <li><a href="#t10">До мажор и ля минор</a></li>
+    <li><a href="#t11">Соль мажор и ми минор</a></li>
+    <li><a href="#t12">Фа мажор и ре минор</a></li>
+    <li><a href="#t13">Ре мажор и си минор</a></li>
+    <li><a href="#t14">Си-бемоль мажор и соль минор</a></li>
+    <li><a href="#t15">Ля мажор и фа-диез минор</a></li>
+    <li><a href="#t16">Ми-бемоль мажор и до минор</a></li>
+    <li><a href="#t17">Главные ступени лада</a></li>
+    <li><a href="#t18">Интервалы</a></li>
+    <li><a href="#t19">Чистые интервалы</a></li>
+    <li><a href="#t20">Малые и большие интервалы</a></li>
+    <li><a href="#t21">Секвенция</a></li>
+    <li><a href="#t22">Размер 3/8</a></li>
+  </ol>
+</section>
+
+<section class="topic" id="t1">
+  <h2><span class="number">01.</span> Гамма и ступени лада</h2>
+  <p>
+    Гамма — это последовательность звуков, расположенных
+    по порядку от тоники до её повторения на октаву выше
+    или ниже.
+  </p>
+  <p>
+    Ступени гаммы обозначаются римскими цифрами
+    от I до VII. Восьмой звук повторяет первый на октаву.
+  </p>
+  <div class="formula">I — II — III — IV — V — VI — VII — VIII</div>
+  <div class="note">
+    Первый звук гаммы называется тоникой.
+    Он является главным и самым устойчивым звуком лада.
+  </div>
+</section>
+
+<section class="topic" id="t2">
+  <h2><span class="number">02.</span> Тональность</h2>
+  <p>
+    Тональность — это высотное положение лада.
+    Она определяется тоникой и ладом.
+  </p>
+  <p>
+    Название тональности складывается из названия
+    основного звука и обозначения лада: например,
+    До мажор, Соль мажор, ля минор.
+  </p>
+  <div class="note">
+    Тоника показывает, от какого звука строится тональность,
+    а лад определяет характер отношений между звуками.
+  </div>
+</section>
+
+<section class="topic" id="t3">
+  <h2><span class="number">03.</span> Параллельные тональности</h2>
+  <p>
+    Параллельные тональности — это мажорная и минорная
+    тональности, имеющие одинаковые ключевые знаки,
+    но разные тоники.
+  </p>
+  <p>
+    Например: До мажор и ля минор.
+  </p>
+  <div class="note">
+    В параллельных тональностях одинаковое количество
+    ключевых знаков.
+  </div>
+</section>
+
+<section class="topic" id="t4">
+  <h2><span class="number">04.</span> Одноимённые тональности</h2>
+  <p>
+    Одноимённые тональности — это мажорная и минорная
+    тональности с одинаковой тоникой.
+  </p>
+  <p>
+    Например: До мажор и до минор.
+  </p>
+  <div class="note">
+    Одноимённые тональности имеют разные ключевые знаки.
+  </div>
+</section>
+
+<section class="topic" id="t5">
+  <h2><span class="number">05.</span> Лад</h2>
+  <p>
+    Лад — это система взаимосвязи звуков,
+    объединённых вокруг главного устойчивого звука — тоники.
+  </p>
+  <h3>Ступени лада</h3>
+  <table>
+    <tr><th>Ступень</th><th>Название</th></tr>
+    <tr><td>I</td><td>Тоника</td></tr>
+    <tr><td>II</td><td>Вторая ступень</td></tr>
+    <tr><td>III</td><td>Третья ступень</td></tr>
+    <tr><td>IV</td><td>Четвёртая ступень</td></tr>
+    <tr><td>V</td><td>Пятая ступень</td></tr>
+    <tr><td>VI</td><td>Шестая ступень</td></tr>
+    <tr><td>VII</td><td>Вводный звук</td></tr>
+  </table>
+  <p>
+    В ладу выделяют устойчивые и неустойчивые ступени.
+    Неустойчивые ступени тяготеют к устойчивым.
+  </p>
+</section>
+
+<section class="topic" id="t6">
+  <h2><span class="number">06.</span> Мажорный лад</h2>
+  <p>
+    Мажор — это лад, в котором устойчивые звуки
+    образуют мажорное трезвучие.
+  </p>
+  <p>
+    Мажорный лад часто характеризуют как светлый
+    и радостный по звучанию.
+  </p>
+  <div class="formula">Тон — тон — полутон — тон — тон — тон — полутон</div>
+</section>
+
+<section class="topic" id="t7">
+  <h2><span class="number">07.</span> Минорный лад</h2>
+  <p>
+    Минор — это лад, в котором устойчивые звуки
+    образуют минорное трезвучие.
+  </p>
+  <p>
+    Минорный лад часто характеризуют как мягкий
+    или задумчивый по звучанию.
+  </p>
+  <div class="formula">Тон — полутон — тон — тон — полутон — тон — тон</div>
+</section>
+
+<section class="topic" id="t8">
+  <h2><span class="number">08.</span> Гармонический минор</h2>
+  <p>
+    Гармонический минор отличается от натурального
+    повышенной VII ступенью.
+  </p>
+  <div class="note">
+    При повышении VII ступени увеличивается расстояние
+    между VI и VII ступенями.
+  </div>
+</section>
+
+<section class="topic" id="t9">
+  <h2><span class="number">09.</span> Мелодический минор</h2>
+  <p>
+    В мелодическом миноре при движении вверх
+    повышаются VI и VII ступени.
+  </p>
+  <p>
+    При движении вниз используется натуральный минор.
+  </p>
+</section>
+
+<section class="topic" id="t10">
+  <h2><span class="number">10.</span> До мажор и ля минор</h2>
+  <p>
+    До мажор — тональность без ключевых знаков.
+    Её параллельная тональность — ля минор.
+  </p>
+  <table>
+    <tr><th>Тональность</th><th>Ключевые знаки</th></tr>
+    <tr><td>До мажор</td><td>Нет</td></tr>
+    <tr><td>Ля минор</td><td>Нет</td></tr>
+  </table>
+</section>
+
+<section class="topic" id="t11">
+  <h2><span class="number">11.</span> Соль мажор и ми минор</h2>
+  <p>
+    Соль мажор и ми минор — параллельные тональности.
+    Обе имеют один ключевой знак — фа-диез.
+  </p>
+</section>
+
+<section class="topic" id="t12">
+  <h2><span class="number">12.</span> Фа мажор и ре минор</h2>
+  <p>
+    Фа мажор и ре минор — параллельные тональности.
+    Обе имеют один ключевой знак — си-бемоль.
+  </p>
+</section>
+
+<section class="topic" id="t13">
+  <h2><span class="number">13.</span> Ре мажор и си минор</h2>
+  <p>
+    Ре мажор и си минор — параллельные тональности.
+    Обе имеют два ключевых знака: фа-диез и до-диез.
+  </p>
+</section>
+
+<section class="topic" id="t14">
+  <h2><span class="number">14.</span> Си-бемоль мажор и соль минор</h2>
+  <p>
+    Си-бемоль мажор и соль минор — параллельные тональности.
+    Обе имеют два ключевых знака: си-бемоль и ми-бемоль.
+  </p>
+</section>
+
+<section class="topic" id="t15">
+  <h2><span class="number">15.</span> Ля мажор и фа-диез минор</h2>
+  <p>
+    Ля мажор и фа-диез минор — параллельные тональности.
+    Обе имеют три ключевых знака: фа-диез, до-диез и соль-диез.
+  </p>
+</section>
+
+<section class="topic" id="t16">
+  <h2><span class="number">16.</span> Ми-бемоль мажор и до минор</h2>
+  <p>
+    Ми-бемоль мажор и до минор — параллельные тональности.
+    Обе имеют три ключевых знака: си-бемоль, ми-бемоль и ля-бемоль.
+  </p>
+</section>
+
+<section class="topic" id="t17">
+  <h2><span class="number">17.</span> Главные ступени лада</h2>
+  <p>
+    Главными ступенями лада называются I, IV и V ступени.
+  </p>
+  <table>
+    <tr><th>Ступень</th><th>Название</th></tr>
+    <tr><td>I</td><td>Тоника</td></tr>
+    <tr><td>IV</td><td>Субдоминанта</td></tr>
+    <tr><td>V</td><td>Доминанта</td></tr>
+  </table>
+</section>
+
+<section class="topic" id="t18">
+  <h2><span class="number">18.</span> Интервалы</h2>
+  <p>
+    Интервал — это расстояние между двумя звуками.
+    Интервалы бывают мелодические и гармонические.
+  </p>
+  <p>
+    Мелодический интервал — звуки звучат последовательно.
+    Гармонический интервал — звуки звучат одновременно.
+  </p>
+  <table>
+    <tr><th>Название</th><th>Обозначение</th></tr>
+    <tr><td>Прима</td><td>1</td></tr>
+    <tr><td>Секунда</td><td>2</td></tr>
+    <tr><td>Терция</td><td>3</td></tr>
+    <tr><td>Кварта</td><td>4</td></tr>
+    <tr><td>Квинта</td><td>5</td></tr>
+    <tr><td>Секста</td><td>6</td></tr>
+    <tr><td>Септима</td><td>7</td></tr>
+    <tr><td>Октава</td><td>8</td></tr>
+  </table>
+</section>
+
+<section class="topic" id="t19">
+  <h2><span class="number">19.</span> Чистые интервалы</h2>
+  <p>
+    Чистыми могут быть прима, кварта, квинта и октава.
+  </p>
+  <table>
+    <tr><th>Интервал</th><th>Обозначение</th></tr>
+    <tr><td>Чистая прима</td><td>ч1</td></tr>
+    <tr><td>Чистая кварта</td><td>ч4</td></tr>
+    <tr><td>Чистая квинта</td><td>ч5</td></tr>
+    <tr><td>Чистая октава</td><td>ч8</td></tr>
+  </table>
+</section>
+
+<section class="topic" id="t20">
+  <h2><span class="number">20.</span> Малые и большие интервалы</h2>
+  <p>
+    Секунды, терции, сексты и септимы могут быть
+    малыми или большими.
+  </p>
+  <table>
+    <tr><th>Интервал</th><th>Малый</th><th>Большой</th></tr>
+    <tr><td>Секунда</td><td>м2</td><td>б2</td></tr>
+    <tr><td>Терция</td><td>м3</td><td>б3</td></tr>
+    <tr><td>Секста</td><td>м6</td><td>б6</td></tr>
+    <tr><td>Септима</td><td>м7</td><td>б7</td></tr>
+  </table>
+</section>
+
+<section class="topic" id="t21">
+  <h2><span class="number">21.</span> Секвенция</h2>
+  <p>
+    Секвенция — это повторение мелодического оборота
+    на другой высоте.
+  </p>
+  <p>
+    Каждое повторение называется звеном секвенции.
+    Секвенция может двигаться вверх или вниз.
+  </p>
+</section>
+
+<section class="topic" id="t22">
+  <h2><span class="number">22.</span> Размер 3/8</h2>
+  <p>
+    Размер 3/8 означает, что в каждом такте три доли,
+    каждая из которых равна одной восьмой ноте.
+  </p>
+  <table>
+    <tr><th>Длительность</th><th>Количество восьмых</th></tr>
+    <tr><td>Восьмая</td><td>1</td></tr>
+    <tr><td>Четверть</td><td>2</td></tr>
+    <tr><td>Половинная</td><td>4</td></tr>
+  </table>
+  <div class="note">
+    В размере 3/8 на один такт приходится три восьмые доли.
+  </div>
+</section>
+
+</main>
+
+<footer>
+  🎵   Музыкальная лаборатория · Теория сольфеджио · 2 класс
+</footer>
+
+</body>
+</html>
