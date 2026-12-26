@@ -219,6 +219,67 @@ function stemDirection(a,b){
 // Фортепианные сэмплы Salamander.
 // Используются записи настоящего акустического рояля.
 async function initPiano(){
+  if(pianoReady && piano && piano.loaded) return;
+
+  let lastError;
+
+  for(let attempt=1; attempt<=3; attempt++){
+    try {
+      if(piano){
+        piano.dispose();
+        piano=null;
+      }
+
+      pianoReady=false;
+
+      piano=new Tone.Sampler({
+        urls:{
+          C4:"C4.mp3",
+          E4:"E4.mp3",
+          G4:"G4.mp3",
+          A4:"A4.mp3",
+          C5:"C5.mp3",
+          E5:"E5.mp3",
+          G5:"G5.mp3",
+          A5:"A5.mp3",
+          C6:"C6.mp3"
+        },
+        baseUrl:"https://tonejs.github.io/audio/salamander/",
+        release:1.5
+      }).toDestination();
+
+      await Promise.race([
+        Tone.loaded(),
+        new Promise((_,reject)=>
+          setTimeout(()=>reject(new Error("Тайм-аут загрузки")),15000)
+        )
+      ]);
+
+      if(!piano.loaded){
+        throw new Error("Сэмплы ещё не загружены");
+      }
+
+      pianoReady=true;
+      return;
+
+    } catch(error) {
+      lastError=error;
+
+      if(piano){
+        piano.dispose();
+        piano=null;
+      }
+
+      pianoReady=false;
+
+      if(attempt<3){
+        await new Promise(resolve=>setTimeout(resolve,1000*attempt));
+      }
+    }
+  }
+
+  throw lastError || new Error("Не удалось загрузить фортепиано");
+}
  if(pianoReady)return;
  if(!piano){
   piano=new Tone.Sampler({
