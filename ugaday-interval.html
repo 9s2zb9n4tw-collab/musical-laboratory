@@ -5,606 +5,439 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Угадай интервал — Музыкальная лаборатория</title>
 
-<script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.3/build/cjs/vexflow.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/tone@15.1.22/build/Tone.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tone/15.1.22/Tone.js"></script>
+<script src="https://unpkg.com/vexflow@4.2.3/build/cjs/vexflow.js"></script>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;padding:24px 14px;
+ background:#f8f5ef;color:#1d2942;
+ font-family:Arial,sans-serif;
 }
-
-body {
-  margin: 0;
-  padding: 25px 16px 50px;
-  background: #f8f5ef;
-  color: #1d2942;
-  font-family: Arial, sans-serif;
+.container{max-width:760px;margin:auto}
+header{text-align:center;margin-bottom:25px}
+h1{
+ font-family:Georgia,serif;
+ color:#17233c;font-size:32px;
+ margin:12px 0;
 }
-
-.container {
-  max-width: 900px;
-  margin: auto;
+.subtitle{color:#777;font-size:14px}
+.card{
+ background:white;border-radius:22px;
+ padding:25px;margin-bottom:18px;
+ box-shadow:0 4px 18px #17233c0c;
 }
-
-.back {
-  display: inline-block;
-  color: #17233c;
-  text-decoration: none;
-  margin-bottom: 25px;
-  font-size: 15px;
+.topline{display:flex;justify-content:space-between;
+ flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.pill{
+ background:#f3eee4;padding:9px 15px;
+ border-radius:30px;font-size:13px;
 }
-
-h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(29px, 5vw, 42px);
-  text-align: center;
-  margin: 15px 0;
-  color: #17233c;
+.progress{
+ height:9px;background:#eee8dc;
+ border-radius:10px;overflow:hidden;margin:12px 0 20px;
 }
-
-.subtitle {
-  text-align: center;
-  color: #777;
-  margin-bottom: 30px;
-  line-height: 1.5;
+.progress div{
+ height:100%;width:0;background:#c59b4a;
+ transition:width .3s;
 }
-
-.card {
-  background: white;
-  border-radius: 22px;
-  padding: 25px 18px;
-  margin-bottom: 20px;
-  box-shadow: 0 5px 20px rgba(23,35,60,0.06);
+h2{font-family:Georgia,serif;text-align:center}
+.listen{
+ display:block;margin:20px auto;
+ background:#17233c;color:white;
+ border:0;border-radius:15px;
+ padding:17px 30px;font-size:17px;
+ cursor:pointer;
 }
-
-.stats {
-  display: flex;
-  justify-content: center;
-  gap: 35px;
-  flex-wrap: wrap;
-  text-align: center;
+.listen:disabled{opacity:.5}
+.options{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px;
 }
-
-.stat-number {
-  display: block;
-  font-size: 27px;
-  font-weight: bold;
-  color: #c59b4a;
-  margin-top: 5px;
+.option{
+ background:#fff;border:2px solid #e8e1d5;
+ border-radius:13px;padding:17px 8px;
+ font-size:15px;color:#17233c;
+ cursor:pointer;transition:.2s;
 }
-
-.stat-label {
-  font-size: 13px;
-  color: #777;
+.option:hover:not(:disabled){
+ border-color:#c59b4a;background:#faf7f0;
 }
-
-.instruction {
-  text-align: center;
-  font-size: 17px;
-  margin-bottom: 18px;
+.option:disabled{cursor:default}
+.option.correct{background:#e5f3e7;border-color:#5b9c68}
+.option.wrong{background:#f9e7e5;border-color:#cc7770}
+.feedback{
+ text-align:center;margin:20px 0 5px;
+ font-size:17px;font-weight:bold;min-height:25px;
 }
-
-.staff-title {
-  text-align: center;
-  color: #8a7959;
-  font-size: 14px;
-  margin-bottom: 5px;
+.staff-wrap{
+ display:none;margin:20px auto 5px;
+ padding:12px 0;background:#fff;
+ border-radius:14px;overflow:hidden;
 }
-
-#notation {
-  width: 100%;
-  min-height: 185px;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.staff-wrap.visible{display:block}
+#staff{width:100%;min-height:170px}
+.note-caption{text-align:center;color:#777;font-size:13px}
+.next{
+ display:none;margin:18px auto 0;
+ background:#c59b4a;color:white;
+ border:0;border-radius:13px;
+ padding:15px 28px;font-size:16px;cursor:pointer;
 }
-
-#notation svg {
-  max-width: 100%;
-  height: auto;
+.next.visible{display:block}
+.secondary{
+ display:block;margin:10px auto;
+ border:1px solid #d8d0c2;background:white;
+ border-radius:12px;padding:12px 20px;
+ cursor:pointer;color:#17233c;
 }
-
-.buttons {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-top: 20px;
-}
-
-.answer {
-  background: #f8f5ef;
-  border: 1px solid #e8dfd0;
-  color: #17233c;
-  border-radius: 14px;
-  min-height: 65px;
-  font-size: 16px;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.answer:hover:not(:disabled) {
-  background: #eee5d5;
-  border-color: #c59b4a;
-}
-
-.answer:disabled {
-  cursor: default;
-  opacity: .8;
-}
-
-.answer.correct {
-  background: #e4f2e4;
-  border-color: #5d9c63;
-  color: #245c2a;
-}
-
-.answer.wrong {
-  background: #f8e5e2;
-  border-color: #c87568;
-  color: #8b3328;
-}
-
-.main-button {
-  display: block;
-  width: 100%;
-  max-width: 330px;
-  margin: 18px auto 0;
-  padding: 16px;
-  border: none;
-  border-radius: 30px;
-  background: #17233c;
-  color: white;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-.main-button:hover {
-  background: #293d62;
-}
-
-.listen {
-  background: #c59b4a;
-  color: white;
-  margin-top: 5px;
-}
-
-.listen:hover {
-  background: #ae8437;
-}
-
-.feedback {
-  text-align: center;
-  min-height: 55px;
-  padding-top: 18px;
-  font-size: 17px;
-  font-weight: bold;
-}
-
-.explanation {
-  text-align: center;
-  color: #777;
-  font-size: 14px;
-  line-height: 1.5;
-  margin-top: 10px;
-}
-
-@media(max-width: 500px) {
-  .buttons {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .card {
-    padding: 20px 10px;
-  }
-
-  #notation {
-    min-height: 145px;
-  }
+.info{text-align:center;color:#777;font-size:13px;line-height:1.6}
+@media(max-width:450px){
+ h1{font-size:26px}
+ .card{padding:17px}
+ .option{font-size:13px;padding:15px 5px}
 }
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
-<a class="back" href="index.html">← На главную</a>
+<header>
+ <div style="font-size:35px">🎵  </div>
+ <h1>Угадай интервал</h1>
+ <div class="subtitle">Музыкальная лаборатория · Тренировка слуха</div>
+</header>
 
-<h1>Угадай интервал</h1>
+<div class="card">
+ <div class="topline">
+  <span class="pill" id="stage">Этап 1 · Начальный</span>
+  <span class="pill" id="score">Баллы: 0</span>
+  <span class="pill" id="question">Задание: 1 / 5</span>
+ </div>
 
-<p class="subtitle">
-  Музыкальная лаборатория · Сольфеджио
-  <br>
-  Слушай, анализируй и определяй интервалы!
+ <div class="progress"><div id="progress"></div></div>
+
+ <h2>Какой интервал ты слышишь?</h2>
+
+ <p class="info">
+  Слушай внимательно. Нотная запись появится только после твоего ответа.
+ </p>
+
+ <button class="listen" id="listen">▶ Прослушать интервал</button>
+ <button class="secondary" id="repeat" style="display:none">
+  ↻ Прослушать ещё раз
+ </button>
+
+ <div class="options" id="options"></div>
+
+ <div class="feedback" id="feedback"></div>
+
+ <div class="staff-wrap" id="staffWrap">
+  <div id="staff"></div>
+  <div class="note-caption" id="noteCaption"></div>
+ </div>
+
+ <button class="next" id="next">Следующее задание →</button>
+</div>
+
+<div class="card">
+ <h2>Твоя тренировка</h2>
+ <div class="topline">
+  <span class="pill" id="correctCount">Правильно: 0</span>
+  <span class="pill" id="wrongCount">Ошибки: 0</span>
+ </div>
+<p class="info" id="stageInfo">
+  Ответь правильно на 5 заданий, чтобы перейти на следующий уровень.
+ </p>
+</div>
+
+<p class="info">
+ Все задания звучат в пределах первой и второй октав.
+ <br>Слушай, сравнивай и развивай музыкальный слух!
 </p>
-
-<div class="card">
-  <div class="stats">
-    <div>
-      <span class="stat-label">Правильные ответы</span>
-      <span class="stat-number" id="correct">0</span>
-    </div>
-
-    <div>
-      <span class="stat-label">Ошибки</span>
-      <span class="stat-number" id="wrong">0</span>
-    </div>
-
-    <div>
-      <span class="stat-label">Вопрос</span>
-      <span class="stat-number" id="question">1</span>
-    </div>
-  </div>
-</div>
-
-<div class="card">
-
-  <p class="instruction">
-    Какой интервал изображён на нотном стане?
-  </p>
-
-  <div class="staff-title" id="clefName">
-    Скрипичный ключ
-  </div>
-
-  <div id="notation"></div>
-  <button class="main-button listen" id="listen">
-    ▶ Прослушать интервал
-  </button>
-
-  <p class="explanation">
-    Сначала внимательно рассмотри ноты,
-    затем прослушай их звучание.
-  </p>
-
-</div>
-
-<div class="card">
-
-  <p class="instruction">Выбери правильный ответ:</p>
-
-  <div class="buttons" id="answers"></div>
-
-  <div class="feedback" id="feedback"></div>
-
-  <button class="main-button" id="next" style="display:none">
-    Следующий интервал →
-  </button>
-
-</div>
 
 </div>
 
 <script>
-
 const VF = Vex.Flow;
 
 const intervals = [
-  {steps: 1, semitones: 1, name: "м.2"},
-  {steps: 1, semitones: 2, name: "б.2"},
-  {steps: 2, semitones: 3, name: "м.3"},
-  {steps: 2, semitones: 4, name: "б.3"},
-  {steps: 3, semitones: 5, name: "ч.4"},
-  {steps: 3, semitones: 6, name: "ув.4 / ум.5"},
-  {steps: 4, semitones: 7, name: "ч.5"},
-  {steps: 5, semitones: 8, name: "м.6"},
-  {steps: 5, semitones: 9, name: "б.6"},
-  {steps: 6, semitones: 10, name: "м.7"},
-  {steps: 6, semitones: 11, name: "б.7"},
-  {steps: 7, semitones: 12, name: "ч.8"}
+ {name:"Малая секунда",short:"м.2",semi:1},
+ {name:"Большая секунда",short:"б.2",semi:2},
+ {name:"Малая терция",short:"м.3",semi:3},
+ {name:"Большая терция",short:"б.3",semi:4},
+ {name:"Чистая кварта",short:"ч.4",semi:5},
+ {name:"Тритон",short:"ув.4 / ум.5",semi:6},
+ {name:"Чистая квинта",short:"ч.5",semi:7},
+ {name:"Малая секста",short:"м.6",semi:8},
+ {name:"Большая секста",short:"б.6",semi:9},
+ {name:"Малая септима",short:"м.7",semi:10},
+ {name:"Большая септима",short:"б.7",semi:11},
+ {name:"Чистая октава",short:"ч.8",semi:12}
 ];
 
-const letters = ["C","D","E","F","G","A","B"];
+const stages = [
+ {name:"Начальный",pool:[0,1,2,3]},
+ {name:"Средний",pool:[0,1,2,3,4,5,6]},
+ {name:"Продвинутый",pool:[0,1,2,3,4,5,6,7,8,9,10]},
+ {name:"Сложный",pool:[0,1,2,3,4,5,6,7,8,9,10,11]}
+];
 
-const naturalSemitones = {
-  C: 0,
-  D: 2,
-  E: 4,
-  F: 5,
-  G: 7,
-  A: 9,
-  B: 11
+let stageIndex=0;
+let stageCorrect=0;
+let totalCorrect=0;
+let totalWrong=0;
+let questionNumber=0;
+let score=0;
+let current=null;
+let answered=false;
+let piano=null;
+let pianoReady=false;
+
+const names=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+const letters=["c","d","e","f","g","a","b"];
+
+function pitch(midi){
+ const octave=Math.floor(midi/12)-1;
+ const name=names[midi%12];
+ const letter=name[0].toLowerCase();
+ const accidental=name.includes("#")?"#":"";
+ return {
+  midi, name:name+octave,
+  octave, letter, accidental,
+  vex:letter+"/"+octave,
+  step:letters.indexOf(letter)+octave*7
+ };
+}
+
+function stemDirection(a,b){
+ const middleB4=letters.indexOf("b")+4*7;
+ return ((a.step+b.step)/2)>=middleB4 ? -1 : 1;
+}
+
+// Фортепианные сэмплы Salamander.
+// Используются записи настоящего акустического рояля.
+async function initPiano(){
+ if(pianoReady)return;
+ if(!piano){
+  piano=new Tone.Sampler({
+   urls:{
+    C4:"C4.mp3",
+    E4:"E4.mp3",
+    G4:"G4.mp3",
+    A4:"A4.mp3",
+    C5:"C5.mp3",
+    E5:"E5.mp3",
+    G5:"G5.mp3",
+    A5:"A5.mp3",
+    C6:"C6.mp3"
+   },
+   baseUrl:"https://tonejs.github.io/audio/salamander/",
+   release:1.5
+  }).toDestination();
+ }
+ await Tone.loaded();
+ pianoReady=true;
+}
+
+async function playInterval(){
+ const btn=document.getElementById("listen");
+ btn.disabled=true;
+ btn.textContent="Загружаем фортепиано...";
+
+ try{
+  await Tone.start();
+  await initPiano();
+
+  const now=Tone.now()+0.1;
+  piano.triggerAttackRelease(current.low.name,.9,now,0.9);
+  piano.triggerAttackRelease(current.high.name,.9,now+.75,0.9);
+
+  btn.textContent="▶ Прослушать интервал";
+ }catch(e){
+  btn.textContent="Ошибка загрузки звука";
+  document.getElementById("feedback").textContent=
+   "Не удалось загрузить фортепиано. Проверь подключение к интернету.";
+ }
+ btn.disabled=false;
+}
+
+function chooseOptions(correct){
+ const pool=stages[stageIndex].pool;
+ const wrong=pool.filter(i=>i!==correct);
+ const shuffled=wrong.sort(()=>Math.random()-.5).slice(0,3);
+ return [correct,...shuffled].sort(()=>Math.random()-.5);
+}
+
+function newQuestion(){
+ answered=false;
+ questionNumber++;
+ document.getElementById("feedback").textContent="";
+ document.getElementById("staffWrap").classList.remove("visible");
+ document.getElementById("next").classList.remove("visible");
+ document.getElementById("repeat").style.display="none";
+
+ const pool=stages[stageIndex].pool;
+ const chosen=pool[Math.floor(Math.random()*pool.length)];
+ const semi=intervals[chosen].semi;
+
+ // Диапазон: C4-B5 (первая и вторая октавы).
+ // Верхняя нота не выходит за B5.
+ const root=Math.floor(Math.random()*(24-semi));
+ const low=pitch(60+root);
+ const high=pitch(60+root+semi);
+
+ current={
+  answer:chosen,low,high,
+  options:chooseOptions(chosen)
+ };
+
+ document.getElementById("stage").textContent=
+  "Этап "+(stageIndex+1)+" · "+stages[stageIndex].name;
+ document.getElementById("question").textContent=
+  "Задание: "+questionNumber+" / 5";
+  document.getElementById("progress").style.width=
+  (stageCorrect/5*100)+"%";
+
+ document.getElementById("listen").disabled=false;
+ document.getElementById("listen").textContent="▶ Прослушать интервал";
+
+ const area=document.getElementById("options");
+ area.innerHTML="";
+
+ current.options.forEach(i=>{
+  const button=document.createElement("button");
+  button.className="option";
+  button.textContent=intervals[i].name;
+  button.onclick=()=>checkAnswer(i,button);
+  area.appendChild(button);
+ });
+
+ document.getElementById("listen").onclick=playInterval;
+ document.getElementById("repeat").onclick=playInterval;
+}
+
+function drawNotes(){
+ const container=document.getElementById("staff");
+ container.innerHTML="";
+
+ const width=Math.max(300,container.clientWidth);
+ const height=165;
+
+ const renderer=new VF.Renderer(container,VF.Renderer.Backends.SVG);
+ renderer.resize(width,height);
+ const context=renderer.getContext();
+
+ const stave=new VF.Stave(35,25,width-65);
+ stave.addClef("treble");
+ stave.setContext(context).draw();
+
+ const keys=[current.low.vex,current.high.vex];
+ const stem=stemDirection(current.low,current.high);
+
+ const chord=new VF.StaveNote({
+  keys:keys,
+  duration:"q",
+  clef:"treble",
+  stem_direction:stem
+ });
+
+ [current.low,current.high].forEach((n,index)=>{
+  if(n.accidental){
+   chord.addModifier(new VF.Accidental(n.accidental),index);
+  }
+ });
+
+ const voice=new VF.Voice({num_beats:1,beat_value:4});
+ voice.addTickables([chord]);
+
+ new VF.Formatter().joinVoices([voice]).format([voice],width-125);
+ voice.draw(context,stave);
+
+ document.getElementById("noteCaption").textContent=
+  current.low.name+" — "+current.high.name;
+}
+
+function checkAnswer(selected,button){
+ if(answered)return;
+ answered=true;
+
+ const right=selected===current.answer;
+ const buttons=document.querySelectorAll(".option");
+
+ buttons.forEach(b=>{
+  b.disabled=true;
+  const found=intervals.findIndex(x=>x.name===b.textContent);
+  if(found===current.answer)b.classList.add("correct");
+ });
+
+ if(right){
+  button.classList.add("correct");
+  totalCorrect++;
+  stageCorrect++;
+  score+=10;
+  document.getElementById("feedback").textContent="✓ Правильно! Отличный слух!";
+ }else{
+  button.classList.add("wrong");
+  totalWrong++;
+  document.getElementById("feedback").textContent=
+   "✗ Правильный ответ: "+intervals[current.answer].name;
+ }
+
+ document.getElementById("score").textContent="Баллы: "+score;
+ document.getElementById("correctCount").textContent="Правильно: "+totalCorrect;
+ document.getElementById("wrongCount").textContent="Ошибки: "+totalWrong;
+
+ document.getElementById("staffWrap").classList.add("visible");
+ drawNotes();
+
+ document.getElementById("repeat").style.display="block";
+
+ const next=document.getElementById("next");
+ next.classList.add("visible");
+
+ if(questionNumber>=5){
+  if(stageCorrect>=4 && stageIndex<3){
+   next.textContent="Перейти на следующий этап →";
+   document.getElementById("stageInfo").textContent=
+    "Отличный результат! Ты готова к следующему уровню.";
+  }else if(stageIndex===3){
+   next.textContent="Завершить тренировку";
+   document.getElementById("stageInfo").textContent=
+    "Ты прошла все уровни!";
+  }else{
+   next.textContent="Повторить этап";
+   document.getElementById("stageInfo").textContent=
+    "Попробуй ещё раз! Для перехода дальше нужно минимум 4 правильных ответа из 5.";
+  }
+ }else{
+  next.textContent="Следующее задание →";
+ }
+}
+
+document.getElementById("next").onclick=()=>{
+ if(!answered)return;
+
+ if(questionNumber>=5){
+  if(stageCorrect>=4 && stageIndex<3){
+   stageIndex++;
+  }else if(stageIndex===3){
+   alert("Поздравляем! Ты завершила все этапы тренировки. Результат: "+score+" баллов.");
+   stageIndex=0;
+   score=0;
+   totalCorrect=0;
+   totalWrong=0;
+   document.getElementById("score").textContent="Баллы: 0";
+   document.getElementById("correctCount").textContent="Правильно: 0";
+   document.getElementById("wrongCount").textContent="Ошибки: 0";
+  }
+  questionNumber=0;
+  stageCorrect=0;
+ } 
+ newQuestion();
 };
-
-let current = null;
-let correctCount = 0;
-let wrongCount = 0;
-let questionCount = 1;
-let answered = false;
-
-let synth = null;
-
-function midi(letter, octave, alteration = 0) {
-  return 12 * (octave + 1) +
-    naturalSemitones[letter] + alteration;
-}
-
-function randomItem(array) {
-  return array[Math.floor(Math.random() * array.length)];
-}
-
-function createQuestion() {
-
-  const clef = randomItem(["treble", "bass"]);
-  const interval = randomItem(intervals);
-
-  const startLetter = Math.floor(Math.random() * 7);
-
-  const startOctave = clef === "treble"
-    ? randomItem([4, 5])
-    : randomItem([2, 3]);
-
-  const targetIndex = startLetter + interval.steps;
-
-  const targetLetter = letters[targetIndex % 7];
-
-  const targetOctave =
-    startOctave + Math.floor(targetIndex / 7);
-
-  const firstMidi = midi(
-    letters[startLetter],
-    startOctave
-  );
-
-  const secondMidi = firstMidi + interval.semitones;
-
-  const targetNaturalMidi = midi(
-    targetLetter,
-    targetOctave
-  );
-
-  const alteration = secondMidi - targetNaturalMidi;
-
-  const first = {
-    letter: letters[startLetter],
-    octave: startOctave,
-    alteration: 0
-  };
-
-  const second = {
-    letter: targetLetter,
-    octave: targetOctave,
-    alteration: alteration
-  };
-
-  return {
-    clef,
-    interval,
-    first,
-    second,
-    firstMidi,
-    secondMidi
-  };
-}
-
-function drawNotation() {
-
-  const container = document.getElementById("notation");
-  container.innerHTML = "";
-
-  const width = Math.min(
-    660,
-    Math.max(300, container.clientWidth)
-  );
-
-  const height = 190;
-
-  const renderer = new VF.Renderer(
-    container,
-    VF.Renderer.Backends.SVG
-  );
-
-  renderer.resize(width, height);
-
-  const context = renderer.getContext();
-
-  context.setFont("Arial", 12);
-
-  const stave = new VF.Stave(
-    10,
-    45,
-    width - 20
-  );
-
-  stave.addClef(current.clef);
-
-  stave.setContext(context).draw();
-
-  function makeNote(noteData) {
-
-    const note = new VF.StaveNote({
-      clef: current.clef,
-      keys: [
-        noteData.letter.toLowerCase() +
-        "/" + noteData.octave
-      ],
-      duration: "q"
-    });
-
-    if (noteData.alteration !== 0) {
-
-      const symbol =
-        noteData.alteration === 1 ? "#" :
-        noteData.alteration === -1 ? "b" :
-        noteData.alteration === 2 ? "##" :
-        "bb";
-
-      note.addModifier(
-        new VF.Accidental(symbol),
-        0
-      );
-    }
-
-    return note;
-  }
-
-  const notes = [
-    makeNote(current.first),
-    makeNote(current.second)
-  ];
-
-  VF.Formatter.FormatAndDraw(
-    context,
-    stave,
-    notes
-  );
-
-  document.getElementById("clefName").textContent =
-    current.clef === "treble"
-      ? "Скрипичный ключ"
-      : "Басовый ключ";
-}
-
-async function playInterval() {
-
-  try {
-
-    await Tone.start();
-
-    if (!synth) {
-      synth = new Tone.Synth({
-        oscillator: {
-          type: "triangle"
-        },
-        envelope: {
-          attack: 0.02,
-          decay: 0.15,
-          sustain: 0.35,
-          release: 0.6
-        }
-      }).toDestination();
-
-      synth.volume.value = -7;
-    }
-
-    const now = Tone.now();
-
-    synth.triggerAttackRelease(
-      Tone.Frequency(current.firstMidi, "midi"),
-      "8n",
-      now
-    );
-
-    synth.triggerAttackRelease(
-      Tone.Frequency(current.secondMidi, "midi"),
-      "8n",
-      now + 0.55
-    );
-
-  } catch (error) {
-    document.getElementById("feedback").textContent =
-      "Не удалось воспроизвести звук. Попробуй ещё раз.";
-  }
-}
-
-function createAnswers() {
-
-  const answers = document.getElementById("answers");
-  answers.innerHTML = "";
-
-  const shuffled = [...intervals]
-    .sort(() => Math.random() - 0.5);
-
-  shuffled.forEach(interval => {
-
-    const button = document.createElement("button");
-
-    button.className = "answer";
-    button.textContent = interval.name;
-
-    button.addEventListener("click", () => {
-      checkAnswer(interval, button);
-    });
-
-    answers.appendChild(button);
-
-  });
-}
-
-function checkAnswer(selected, button) {
-
-  if (answered) return;
-
-  answered = true;
-
-  const buttons = document.querySelectorAll(".answer");
-
-  buttons.forEach(btn => {
-    btn.disabled = true;
-
-    if (
-      btn.textContent === current.interval.name
-    ) {
-      btn.classList.add("correct");
-    }
-  });
-
-  if (selected.name === current.interval.name) {
-
-    correctCount++;
-
-    document.getElementById("feedback").textContent =
-      "✓ Правильно! Отличная работа!";
-
-    button.classList.add("correct");
-
-  } else {
-
-    wrongCount++;
-
-    button.classList.add("wrong");
-
-    document.getElementById("feedback").textContent =
-      "Правильный ответ: " + current.interval.name;
-
-  }
-
-  document.getElementById("correct").textContent =
-    correctCount;
-
-  document.getElementById("wrong").textContent =
-    wrongCount;
-
-  document.getElementById("next").style.display =
-    "block";
-}
-
-function newQuestion() {
-
-  current = createQuestion();
-
-  answered = false;
-
-  document.getElementById("question").textContent =
-    questionCount;
-
-  document.getElementById("feedback").textContent = "";
-
-  document.getElementById("next").style.display =
-    "none";
-
-  drawNotation();
-  createAnswers();
-
-}
-
-document.getElementById("listen").addEventListener(
-  "click",
-  playInterval
-);
-
-document.getElementById("next").addEventListener(
-  "click",
-  () => {
-    questionCount++;
-    newQuestion();
-  }
-);
-
-newQuestion();
-
+  newQuestion();
 </script>
-
 </body>
 </html>
