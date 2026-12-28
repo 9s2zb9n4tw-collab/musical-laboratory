@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивные упражнения — 1 класс</title>
+
+<style>
+:root{
+ --bg:#f8f5ef;
+ --navy:#17233c;
+ --text:#1d2942;
+ --gold:#c59b4a;
+ --white:#fffefa;
+ --muted:#747b88;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,sans-serif;
+ line-height:1.6;
+}
+header{
+ background:var(--navy);
+ color:white;
+ padding:25px 6%;
+}
+header a{
+ color:#ead9b5;
+ text-decoration:none;
+}
+main{
+ max-width:1050px;
+ margin:auto;
+ padding:35px 20px 70px;
+}
+h1,h2{
+ font-family:Georgia,serif;
+ color:var(--navy);
+}
+h1{font-size:clamp(30px,5vw,44px)}
+.subtitle{color:var(--muted)}
+.hero{
+ background:var(--navy);
+ color:white;
+ padding:35px;
+ border-radius:22px;
+ margin-bottom:30px;
+}
+.hero h1{color:white;margin:8px 0}
+.section-title{margin:35px 0 20px}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+ gap:20px;
+}
+.card{
+ background:var(--white);
+ border-radius:22px;
+ padding:25px;
+ border:1px solid #eee8dc;
+ box-shadow:0 5px 18px rgba(23,35,60,.05);
+}
+.card h3{
+ font-family:Georgia,serif;
+ color:var(--navy);
+ font-size:21px;
+}
+.icon{font-size:35px}
+.empty{
+ background:#f0ede5;
+ border-radius:15px;
+ padding:15px;
+ color:var(--muted);
+ font-size:14px;
+}
+.back{
+ display:inline-block;
+ margin-top:25px;
+ padding:12px 20px;
+ border-radius:13px;
+ background:var(--navy);
+ color:white;
+ text-decoration:none;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:var(--muted);
+ font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <a href="../class-1.html">← Сольфеджио · 1 класс</a>
+</header>
+
+<main>
+
+ <section class="hero">
+  <div style="font-size:38px">🎮  </div>
+  <h1>Интерактивные упражнения</h1>
+  <p>Сольфеджио · 1 класс</p>
+  <p>Играй, слушай, узнавай новое и проверяй свои знания!</p>
+ </section>
+
+ <h2 class="section-title">Твоя игровая лаборатория</h2>
+
+ <div class="cards">
+
+  <article class="card">
+   <div class="icon">🎼  </div>
+   <h3>Нотная грамота</h3>
+   <p>Упражнения для изучения нот и нотного стана.</p>
+   <div class="empty">Скоро здесь появятся игры</div>
+  </article>
+
+  <article class="card">
+   <div class="icon">🎧  </div>
+   <h3>Музыкальный слух</h3>
+   <p>Учимся внимательно слушать и различать музыкальные звуки.</p>
+   <div class="empty">Скоро здесь появятся игры</div>
+  </article>
+
+  <article class="card">
+   <div class="icon">🎹  </div>
+   <h3>Музыкальная клавиатура</h3>
+   <p>Знакомимся с расположением звуков на клавиатуре.</p>
+   <div class="empty">Скоро здесь появятся игры</div>
+  </article>
+
+  <article class="card">
+   <div class="icon">🎵  </div>
+   <h3>Ритмические упражнения</h3>
+   <p>Развиваем чувство ритма и учимся понимать длительности.</p>
+   <div class="empty">Скоро здесь появятся игры</div>
+  </article>
+
+ </div>
+
+ <a class="back" href="../class-1.html">← Вернуться к правилам 1 класса</a>
+
+</main>
+
+<footer>
+ Музыкальная лаборатория · Сольфеджио
+</footer>
+
+</body>
+</html>
