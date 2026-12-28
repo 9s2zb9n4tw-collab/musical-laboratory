@@ -5,161 +5,67 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Угадай интервал — Музыкальная лаборатория</title>
 
-<script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.3/build/umd/vexflow.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.3/build/cjs/vexflow.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/soundfont-player@0.12.0/dist/soundfont-player.js"></script>
 
 <style>
 *{box-sizing:border-box}
-
 body{
- margin:0;
- padding:25px 15px;
- background:#f8f5ef;
- color:#1d2942;
- font-family:Arial,sans-serif;
- text-align:center;
+ margin:0;padding:25px 15px;background:#f8f5ef;
+ color:#1d2942;font-family:Arial,sans-serif;text-align:center
 }
-
 h1,h2{font-family:Georgia,serif}
-
 header{margin-bottom:25px}
 .logo{font-size:42px}
 h1{font-size:36px;margin:8px}
 .subtitle{color:#777}
-
 .container{max-width:900px;margin:auto}
-
 .topbar{text-align:left;margin-bottom:15px}
-
 .back{
- display:inline-block;
- background:#e9e5d9;
- color:#17233c;
- text-decoration:none;
- padding:12px 18px;
- border-radius:14px;
- font-weight:bold;
+ display:inline-block;background:#e9e5d9;color:#17233c;
+ text-decoration:none;padding:12px 18px;border-radius:14px;font-weight:bold
 }
-
 .back:hover{background:#ddd5c5}
-
 .card{
- background:#fffefa;
- border-radius:25px;
- padding:28px;
- margin-bottom:20px;
- box-shadow:0 5px 25px rgba(23,35,60,.06);
+ background:#fffefa;border-radius:25px;padding:28px;
+ margin-bottom:20px;box-shadow:0 5px 25px rgba(23,35,60,.06)
 }
-
 .info,.stats{
- display:flex;
- justify-content:space-between;
- flex-wrap:wrap;
- gap:10px;
+ display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px
 }
-
 .pill,.stat{
- background:#e9e5d9;
- border-radius:25px;
- padding:11px 16px;
- font-size:14px;
+ background:#e9e5d9;border-radius:25px;padding:11px 16px;font-size:14px
 }
-
 .progress{
- height:9px;
- background:#e5e1d5;
- border-radius:10px;
- margin:25px 0;
- overflow:hidden;
+ height:9px;background:#e5e1d5;border-radius:10px;
+ margin:25px 0;overflow:hidden
 }
-
 #progressBar{
- height:100%;
- background:#c59b4a;
- width:0%;
- transition:width .3s;
+ height:100%;background:#c59b4a;width:0%;transition:width .3s
 }
-
 button{
- border:0;
- border-radius:15px;
- padding:14px 22px;
- font-size:16px;
- cursor:pointer;
- transition:.2s;
+ border:0;border-radius:15px;padding:14px 22px;
+ font-size:16px;cursor:pointer;transition:.2s
 }
-
-button:disabled{
- opacity:.5;
- cursor:not-allowed;
-}
-
-.primary{
- background:#17233c;
- color:white;
-}
-
-.primary:hover:not(:disabled){
- background:#304363;
-}
-
+button:disabled{opacity:.5;cursor:not-allowed}
+.primary{background:#17233c;color:white}
+.primary:hover:not(:disabled){background:#304363}
 .answers{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
- max-width:620px;
- margin:25px auto;
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;max-width:620px;margin:25px auto
 }
-
 .answer{
- background:#f0ede5;
- color:#17233c;
- border:2px solid transparent;
+ background:#f0ede5;color:#17233c;border:2px solid transparent
 }
-
-.answer:hover:not(:disabled){
- border-color:#c59b4a;
-}
-
-.answer.correct{
- background:#dcebdc;
- border-color:#5a9a62;
-}
-
-.answer.wrong{
- background:#f5dddd;
- border-color:#c36b6b;
-}
-
-#feedback{
- min-height:30px;
- font-weight:bold;
- margin:15px;
-}
-
-#notation{
- max-width:500px;
- margin:20px auto;
- overflow-x:auto;
-}
-
-#nextButton{
- display:none;
- margin:20px auto;
-}
-
-#loading{
- font-size:13px;
- color:#777;
- min-height:20px;
-}
-
-footer{
- color:#777;
- font-size:13px;
- margin:25px;
- line-height:1.8;
-}
-
+.answer:hover:not(:disabled){border-color:#c59b4a}
+.answer.correct{background:#dcebdc;border-color:#5a9a62}
+.answer.wrong{background:#f5dddd;border-color:#c36b6b}
+#feedback{min-height:30px;font-weight:bold;margin:15px}
+#notation{max-width:500px;margin:20px auto;overflow-x:auto}
+#notation svg{display:block;margin:auto}
+#nextButton{display:none;margin:20px auto}
+#loading{font-size:13px;color:#777;min-height:20px}
+footer{color:#777;font-size:13px;margin:25px;line-height:1.8}
 @media(max-width:550px){
  .card{padding:20px 12px}
  .answers{grid-template-columns:1fr}
@@ -170,47 +76,35 @@ footer{
 </head>
 
 <body>
-
 <header>
  <div class="logo">🎵  </div>
  <h1>Угадай интервал</h1>
- <div class="subtitle">
-  Музыкальная лаборатория · Тренировка слуха
- </div>
+ <div class="subtitle">Музыкальная лаборатория · Тренировка слуха</div>
 </header>
 
 <div class="container">
-
  <div class="topbar">
   <a class="back" href="./index.html">← На главную</a>
  </div>
 
  <section class="card">
-
   <div class="info">
    <span class="pill" id="stage">Этап 1</span>
    <span class="pill">Баллы: <b id="score">0</b></span>
    <span class="pill" id="task">Задание: 1 / 5</span>
   </div>
 
-  <div class="progress">
-   <div id="progressBar"></div>
-  </div>
+  <div class="progress"><div id="progressBar"></div></div>
 
   <h2>Какой интервал ты слышишь?</h2>
-
-  <p class="subtitle">
-   Слушай внимательно. Нотная запись появится после ответа.
-  </p>
+  <p class="subtitle">Слушай внимательно. Нотная запись появится после ответа.</p>
 
   <button class="primary" id="playButton" type="button">
    ▶ Прослушать интервал
   </button>
 
   <div class="answers" id="answers" style="display:none"></div>
-
   <div id="feedback"></div>
-
   <div id="notation"></div>
 
   <button class="primary" id="nextButton" type="button">
@@ -218,195 +112,124 @@ footer{
   </button>
 
   <div id="loading"></div>
-
  </section>
 
  <section class="card">
-
   <h2>Твоя тренировка</h2>
-
   <div class="stats">
-   <span class="stat">
-    Правильно: <b id="correct">0</b>
-   </span>
-
-   <span class="stat">
-    Ошибки: <b id="errors">0</b>
-   </span>
+   <span class="stat">Правильно: <b id="correct">0</b></span>
+   <span class="stat">Ошибки: <b id="errors">0</b></span>
   </div>
-
   <p class="subtitle">
-   Для перехода на следующий уровень нужно правильно
-   ответить на все пять заданий.
+   Для перехода на следующий уровень нужно правильно ответить на все пять заданий.
   </p>
-
  </section>
 
  <footer>
   Музыкальная лаборатория · Сольфеджио
   <br><br>
   <a class="back" href="./index.html">← Вернуться на главную</a>
-  </footer>
-
+ </footer>
 </div>
 
 <script>
 "use strict";
 
-/* =================================
-   1. ИНТЕРВАЛЫ
-================================= */
+/* 1. ИНТЕРВАЛЫ */
 
-const intervals = [
-
+const intervals=[
  {name:"Малая секунда",short:"м.2",semi:1,steps:1},
  {name:"Большая секунда",short:"б.2",semi:2,steps:1},
  {name:"Увеличенная секунда",short:"ув.2",semi:3,steps:1},
-
  {name:"Малая терция",short:"м.3",semi:3,steps:2},
  {name:"Большая терция",short:"б.3",semi:4,steps:2},
-
  {name:"Чистая кварта",short:"ч.4",semi:5,steps:3},
  {name:"Увеличенная кварта",short:"ув.4",semi:6,steps:3},
-
  {name:"Уменьшенная квинта",short:"ум.5",semi:6,steps:4},
  {name:"Чистая квинта",short:"ч.5",semi:7,steps:4},
-
  {name:"Малая секста",short:"м.6",semi:8,steps:5},
  {name:"Большая секста",short:"б.6",semi:9,steps:5},
-
  {name:"Малая септима",short:"м.7",semi:10,steps:6},
  {name:"Большая септима",short:"б.7",semi:11,steps:6},
-
  {name:"Чистая октава",short:"ч.8",semi:12,steps:7}
-
 ];
 
+/* 2. УРОВНИ */
 
-/* =================================
-   2. УРОВНИ
-================================= */
-
-const stages = [
-
- {
-  name:"Начальный",
-  items:[0,1,3,4,8]
- },
-
- {
-  name:"Средний",
-  items:[0,1,2,3,4,5,8,9]
- },
-
- {
-  name:"Продвинутый",
-  items:[...Array(14).keys()]
- }
-
+const stages=[
+ {name:"Начальный",items:[0,1,3,4,8]},
+ {name:"Средний",items:[0,1,2,3,4,5,8,9]},
+ {name:"Продвинутый",items:[...Array(14).keys()]}
 ];
 
-
-/* =================================
-   3. ПЕРЕМЕННЫЕ
-================================= */
+/* 3. ПЕРЕМЕННЫЕ */
 
 const letters=["c","d","e","f","g","a","b"];
 const natural=[0,2,4,5,7,9,11];
 
 let stageIndex=0;
 let question=0;
-
 let score=0;
 let correct=0;
 let errors=0;
 let stageCorrect=0;
-
 let current=null;
 let answered=false;
 let isPlaying=false;
 
 let audioContext=null;
+let pianoPlayer=null;
+let pianoLoading=null;
 
 const $=id=>document.getElementById(id);
-
-const random=array=>
- array[Math.floor(Math.random()*array.length)];
+const random=array=>array[Math.floor(Math.random()*array.length)];
 
 function shuffle(array){
  const result=[...array];
-
  for(let i=result.length-1;i>0;i--){
   const j=Math.floor(Math.random()*(i+1));
   [result[i],result[j]]=[result[j],result[i]];
  }
-
  return result;
 }
 
-
-/* =================================
-   4. НОТНАЯ ЗАПИСЬ
-================================= */
+/* 4. НАЗВАНИЯ НОТ */
 
 function naturalMidi(letter,octave){
  return 12*(octave+1)+natural[letter];
 }
 
 function spellInterval(root,octave,interval){
-
  const targetAbs=root+interval.steps;
-
  const targetLetter=targetAbs%7;
-
- const targetOctave=
-  octave+Math.floor(targetAbs/7);
+ const targetOctave=octave+Math.floor(targetAbs/7);
 
  const firstMidi=naturalMidi(root,octave);
-
- const targetNatural=
-  naturalMidi(targetLetter,targetOctave);
-
+ const targetNatural=naturalMidi(targetLetter,targetOctave);
  const secondMidi=firstMidi+interval.semi;
-
  const accidental=secondMidi-targetNatural;
 
  return {
-
   firstMidi,
   secondMidi,
-
-  first:{
-   key:letters[root]+"/"+octave
-  },
-
+  first:{key:letters[root]+"/"+octave},
   second:{
    key:letters[targetLetter]+"/"+targetOctave,
    acc:accidental
   }
-
  };
 }
 
-
-/* =================================
-   5. СОЗДАНИЕ ЗАДАНИЯ
-================================= */
+/* 5. СОЗДАНИЕ ЗАДАНИЯ */
 
 function makeQuestion(){
-
- const pool=stages[stageIndex].items;
-
- const index=random(pool);
+ const index=random(stages[stageIndex].items);
  const interval=intervals[index];
-
  const root=random([0,1,2,3,4,5,6]);
-
  const spelling=spellInterval(root,4,interval);
 
  current={
-  index,
-  interval,
+  index,interval,
   first:spelling.firstMidi,
   second:spelling.secondMidi,
   firstNote:spelling.first,
@@ -418,271 +241,157 @@ function makeQuestion(){
 
  $("answers").style.display="none";
  $("answers").innerHTML="";
-
  $("notation").innerHTML="";
  $("feedback").textContent="";
-
  $("nextButton").style.display="none";
-
  $("playButton").disabled=false;
  $("playButton").textContent="▶ Прослушать интервал";
-
  $("loading").textContent="";
 
  updateInfo();
 }
 
-
-/* =================================
-   6. СОЗДАНИЕ АУДИОКОНТЕКСТА
-================================= */
+/* 6. АУДИО */
 
 function getAudioContext(){
-
  if(!audioContext){
-
-  const AudioClass=
-   window.AudioContext ||
-   window.webkitAudioContext;
-
-  if(!AudioClass){
-   throw new Error("Браузер не поддерживает воспроизведение звука.");
-  }
-
+  const AudioClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioClass)throw new Error("Браузер не поддерживает звук.");
   audioContext=new AudioClass();
  }
-
  return audioContext;
 }
 
-
-/* =================================
-   7. ВОСПРОИЗВЕДЕНИЕ ОДНОЙ НОТЫ
-================================= */
-
-function playNote(midi,startTime,duration){
-
- const ctx=getAudioContext();
-
- const frequency=
-  40*Math.pow(2,(midi-69)/12);
-
- const oscillator=ctx.createOscillator();
- const gain=ctx.createGain();
-
- oscillator.type="triangle";
-
- oscillator.frequency.setValueAtTime(
-  frequency,startTime
- );
-
- gain.gain.setValueAtTime(0.0001,startTime);
-
- gain.gain.linearRampToValueAtTime(
-  0.16,
-  startTime+0.04
- );
-
- gain.gain.setValueAtTime(
-  0.16,
-  startTime+duration-0.08
- );
-
- gain.gain.exponentialRampToValueAtTime(
-  0.0001,
-  startTime+duration
- );
-
- oscillator.connect(gain);
- gain.connect(ctx.destination);
-
- oscillator.start(startTime);
- oscillator.stop(startTime+duration+0.02);
+function midiName(midi){
+ const names=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+ const octave=Math.floor(midi/12)-1;
+ return names[midi%12]+octave;
 }
 
+/* Резервный синтезированный звук */
 
-/* =================================
-   8. ПРОСЛУШИВАНИЕ ИНТЕРВАЛА
-================================= */
+function playFallback(midi,when,duration){
+ const ctx=getAudioContext();
+ const fundamental=440*Math.pow(2,(midi-69)/12);
+ const master=ctx.createGain();
 
-async function playInterval(){
+ master.gain.setValueAtTime(0.0001,when);
+ master.gain.exponentialRampToValueAtTime(0.12,when+0.015);
+ master.gain.exponentialRampToValueAtTime(0.0001,when+duration);
+ master.connect(ctx.destination);
 
- if(!current || isPlaying || answered)return;
+ [1,2,3].forEach((harmonic,index)=>{
+  const osc=ctx.createOscillator();
+  const gain=ctx.createGain();
+  osc.type="sine";
+  osc.frequency.value=fundamental*harmonic;
+  gain.gain.value=[1,0.28,0.08][index];
+  osc.connect(gain);
+  gain.connect(master);
+  osc.start(when);
+  osc.stop(when+duration+0.03);
+ });
+}
 
- isPlaying=true;
+/* Загрузка настоящего фортепианного тембра */
 
- $("playButton").disabled=true;
- $("loading").textContent="Слушаем интервал...";
+async function loadPiano(){
+ if(pianoPlayer)return pianoPlayer;
+ if(pianoLoading)return pianoLoading;
+
+ pianoLoading=(async()=>{
+  if(!window.Soundfont)throw new Error("Библиотека фортепиано недоступна.");
+  const ctx=getAudioContext();
+  pianoPlayer=await Soundfont.instrument(
+   ctx,
+   "acoustic_grand_piano",
+   {soundfont:"FluidR3_GM"}
+  );
+  return pianoPlayer;
+ })();
 
  try{
+  return await pianoLoading;
+ }catch(error){
+  console.warn("Фортепианный тембр не загрузился:",error);
+  pianoLoading=null;
+  return null;
+ }
+}
 
+async function playInterval(){
+ if(!current||isPlaying||answered)return;
+
+ isPlaying=true;
+ $("playButton").disabled=true;
+ $("loading").textContent="Подготовка звучания...";
+
+ try{
   const ctx=getAudioContext();
+  if(ctx.state==="suspended")await ctx.resume();
 
-  if(ctx.state==="suspended"){
-   await ctx.resume();
-  }
+  // Сначала пробуем загрузить акустическое фортепиано
+  const piano=await loadPiano();
+
+  if(!current||answered)return;
 
   const start=ctx.currentTime+0.1;
 
-  // Первая нота
-  playNote(current.first,start,0.65);
+  if(piano){
+   piano.play(midiName(current.first),start,{duration:0.65,gain:0.8});
+   piano.play(midiName(current.second),start+0.75,{duration:0.65,gain:0.8});
+  }else{
+   playFallback(current.first,start,0.65);
+   playFallback(current.second,start+0.75,0.65);
+  }
 
-  // Вторая нота
-  playNote(current.second,start+0.75,0.65);
-
-  // Ждём окончания звучания
   await new Promise(resolve=>setTimeout(resolve,1550));
 
-  if(!answered){
-   showAnswers();
-  }
+  if(!answered)showAnswers();
 
-  $("loading").textContent="Можешь прослушать интервал ещё раз.";
+  $("loading").textContent="Можно прослушать интервал ещё раз.";
 
  }catch(error){
-
-  console.error("Ошибка воспроизведения:",error);
-
-  $("loading").textContent=
-   "Не удалось воспроизвести звук. Попробуй нажать ещё раз.";
-
+  console.error(error);
+  $("loading").textContent="Ошибка звука. Попробуй ещё раз.";
  }finally{
-
   isPlaying=false;
-
-  if(!answered){
-   $("playButton").disabled=false;
-  }
-
+  if(!answered)$("playButton").disabled=false;
  }
-
 }
 
-
-/* =================================
-   9. ВАРИАНТЫ ОТВЕТА
-================================= */
+/* 7. ВАРИАНТЫ ОТВЕТА */
 
 function showAnswers(){
-
- if(answered || !current)return;
+ if(answered||!current)return;
 
  const pool=stages[stageIndex].items;
-
- let options=shuffle(
-  pool.filter(i=>i!==current.index)
- );
-
- options=options.slice(0,3);
-
+ let options=shuffle(pool.filter(i=>i!==current.index)).slice(0,3);
  options.push(current.index);
-
  options=shuffle(options);
 
  const container=$("answers");
-
  container.innerHTML="";
 
  options.forEach(index=>{
-
   const button=document.createElement("button");
-
   button.className="answer";
   button.type="button";
-
   button.textContent=intervals[index].name;
-
   button.addEventListener("click",()=>checkAnswer(index,button));
-
   container.appendChild(button);
-
  });
 
  container.style.display="grid";
 }
 
-
-/* =================================
-   10. ПРОВЕРКА ОТВЕТА
-================================= */
-
-function checkAnswer(index,button){
-
- if(answered || !current)return;
-
- answered=true;
-
- const buttons=$("answers").querySelectorAll("button");
-
- buttons.forEach(btn=>btn.disabled=true);
-
- if(index===current.index){
-
-  score+=10;
-  correct++;
-  stageCorrect++;
-
-  button.classList.add("correct");
-
-  $("feedback").textContent=
-   "✓ Правильно! Это "+current.interval.name+".";
-
-  $("feedback").style.color="#43834b";
-
- }else{
-
-  errors++;
-
-  button.classList.add("wrong");
-
-  buttons.forEach(btn=>{
-
-   if(btn.textContent===current.interval.name){
-    btn.classList.add("correct");
-   }
-
-  });
-
-  $("feedback").textContent=
-   "✗ Неверно. Правильный ответ: "+current.interval.name+".";
-
-  $("feedback").style.color="#b34e4e";
-
- }
-
- $("score").textContent=score;
- $("correct").textContent=correct;
- $("errors").textContent=errors;
-
- drawNotation();
-
- $("playButton").disabled=true;
-
- $("nextButton").style.display="inline-block";
-
- $("progressBar").style.width=
-  ((question+1)/5*100)+"%";
-
-}
-
-
-/* =================================
-   11. НОТНАЯ ЗАПИСЬ VEXFLOW
-================================= */
+/* 8. ОТОБРАЖЕНИЕ ПРАВИЛЬНОГО ОТВЕТА */
 
 function drawNotation(){
-
  const container=$("notation");
-
  container.innerHTML="";
 
- if(!window.Vex || !Vex.Flow){
-  container.textContent="Не удалось загрузить нотную запись.";
-  return;
- }
-
  try{
-
   const VF=Vex.Flow;
 
   const renderer=new VF.Renderer(
@@ -690,15 +399,15 @@ function drawNotation(){
    VF.Renderer.Backends.SVG
   );
 
-  renderer.resize(460,155);
+  renderer.resize(460,190);
 
   const context=renderer.getContext();
-
-  const stave=new VF.Stave(15,15,425);
+  const stave=new VF.Stave(15,35,425);
 
   stave.addClef("treble");
   stave.setContext(context);
   stave.draw();
+
   const note1=new VF.StaveNote({
    keys:[current.firstNote.key],
    duration:"q",
@@ -711,24 +420,23 @@ function drawNotation(){
    clef:"treble"
   });
 
-  const acc=current.secondNote.acc;
+  const accidental=current.secondNote.acc;
 
-  if(acc!==0){
+  if(accidental!==0){
+   const symbols={
+    1:"#",
+    2:"##",
+    3:"###",
+    "-1":"b",
+    "-2":"bb",
+    "-3":"bbb"
+   };
 
-   let symbol="";
+   const symbol=symbols[accidental];
 
-   if(acc===1)symbol="#";
-   if(acc===-1)symbol="b";
-   if(acc===2)symbol="##";
-   if(acc===-2)symbol="bb";
+   if(!symbol)throw new Error("Неизвестный знак альтерации.");
 
-   if(symbol){
-    note2.addModifier(
-     new VF.Accidental(symbol),
-     0
-    );
-   }
-
+   note2.addModifier(new VF.Accidental(symbol),0);
   }
 
   const voice=new VF.Voice({
@@ -744,117 +452,113 @@ function drawNotation(){
 
   voice.draw(context,stave);
 
+  // Название интервала под нотной записью
+  const caption=document.createElement("p");
+  caption.style.fontWeight="bold";
+  caption.style.marginTop="8px";
+  caption.textContent=current.interval.name+" ("+current.interval.short+")";
+  container.appendChild(caption);
+
  }catch(error){
-
   console.error("Ошибка нотной записи:",error);
+  container.textContent="Не удалось отобразить нотную запись.";
+ }
+}
 
-  container.textContent="Ошибка отображения нот.";
+/* 9. ПРОВЕРКА ОТВЕТА */
 
+function checkAnswer(index,button){
+ if(answered||!current)return;
+
+ answered=true;
+
+ const buttons=$("answers").querySelectorAll("button");
+uttons.forEach(btn=>btn.disabled=true);
+
+ if(index===current.index){
+  score+=10;
+  correct++;
+  stageCorrect++;
+
+  button.classList.add("correct");
+  $("feedback").textContent="✓ Правильно! Это "+current.interval.name+".";
+  $("feedback").style.color="#43834b";
+ }else{
+  errors++;
+  button.classList.add("wrong");
+
+  buttons.forEach(btn=>{
+   if(btn.textContent===current.interval.name){
+    btn.classList.add("correct");
+   }
+  });
+
+  $("feedback").textContent="✗ Неверно. Правильный ответ: "+current.interval.name+".";
+  $("feedback").style.color="#b34e4e";
  }
 
+ $("score").textContent=score;
+ $("correct").textContent=correct;
+ $("errors").textContent=errors;
+
+ // Нотная запись появляется после любого ответа
+ drawNotation();
+
+ $("playButton").disabled=true;
+ $("nextButton").style.display="inline-block";
+ $("progressBar").style.width=((question+1)/5*100)+"%";
 }
 
-
-/* =================================
-   12. ИНФОРМАЦИЯ О ПРОГРЕССЕ
-================================= */
+/* 10. ИНФОРМАЦИЯ */
 
 function updateInfo(){
-
- $("stage").textContent=
-  "Этап "+(stageIndex+1)+
-  " · "+stages[stageIndex].name;
-
- $("task").textContent=
-  "Задание: "+(question+1)+" / 5";
-
- $("progressBar").style.width=
-  (question/5*100)+"%";
-
+ $("stage").textContent="Этап "+(stageIndex+1)+" · "+stages[stageIndex].name;
+ $("task").textContent="Задание: "+(question+1)+" / 5";
+ $("progressBar").style.width=(question/5*100)+"%";
 }
 
-
-/* =================================
-   13. СЛЕДУЮЩЕЕ ЗАДАНИЕ
-================================= */
+/* 11. СЛЕДУЮЩЕЕ ЗАДАНИЕ */
 
 function nextQuestion(){
-
  if(!answered)return;
 
  question++;
 
  if(question>=5){
-
   if(stageCorrect===5){
-
    if(stageIndex<stages.length-1){
-
     alert("Отлично! Следующий уровень!");
-
     stageIndex++;
-
    }else{
-
     alert("Поздравляем! Все уровни пройдены!");
-
     stageIndex=0;
-
     score=0;
     correct=0;
     errors=0;
-
     $("score").textContent=0;
     $("correct").textContent=0;
     $("errors").textContent=0;
-
    }
-
   }else{
-
-   alert(
-    "Для перехода нужно правильно ответить на все пять заданий. Попробуй ещё раз!"
-   );
-
+   alert("Для перехода нужно правильно ответить на все пять заданий. Попробуй ещё раз!");
   }
 
   question=0;
   stageCorrect=0;
-
  }
 
  makeQuestion();
 }
 
+/* 12. КНОПКИ */
 
-/* =================================
-   14. КНОПКИ
-================================= */
+$("playButton").addEventListener("click",playInterval);
+$("nextButton").addEventListener("click",nextQuestion);
 
-// Прослушивание и повторное прослушивание
-
-$("playButton").addEventListener("click",function(){
-
- playInterval();
-
-});
-
-// Следующее задание
-
-$("nextButton").addEventListener("click",function(){
-
- nextQuestion();
-
-});
-
-
-/* =================================
-   15. ЗАПУСК
-================================= */
+/* 13. ЗАПУСК */
 
 makeQuestion();
 
 </script>
-
 </body>
-</html>
+</html> 
