@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Угадай интервал — Музыкальная лаборатория</title>
 
-<script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.3/build/cjs/vexflow.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.3/build/umd/vexflow.js"></script>
 
 <style>
 *{box-sizing:border-box}
@@ -23,20 +23,12 @@ h1,h2{font-family:Georgia,serif}
 
 header{margin-bottom:25px}
 .logo{font-size:42px}
-
 h1{font-size:36px;margin:8px}
-
 .subtitle{color:#777}
 
-.container{
- max-width:900px;
- margin:auto;
-}
+.container{max-width:900px;margin:auto}
 
-.topbar{
- text-align:left;
- margin-bottom:15px;
-}
+.topbar{text-align:left;margin-bottom:15px}
 
 .back{
  display:inline-block;
@@ -180,7 +172,7 @@ footer{
 <body>
 
 <header>
- <div class="logo">🎵</div>
+ <div class="logo">🎵  </div>
  <h1>Угадай интервал</h1>
  <div class="subtitle">
   Музыкальная лаборатория · Тренировка слуха
@@ -254,7 +246,7 @@ footer{
   Музыкальная лаборатория · Сольфеджио
   <br><br>
   <a class="back" href="./index.html">← Вернуться на главную</a>
- </footer>
+  </footer>
 
 </div>
 
@@ -320,7 +312,6 @@ const stages = [
 ================================= */
 
 const letters=["c","d","e","f","g","a","b"];
-
 const natural=[0,2,4,5,7,9,11];
 
 let stageIndex=0;
@@ -333,6 +324,7 @@ let stageCorrect=0;
 
 let current=null;
 let answered=false;
+let isPlaying=false;
 
 let audioContext=null;
 
@@ -341,15 +333,24 @@ const $=id=>document.getElementById(id);
 const random=array=>
  array[Math.floor(Math.random()*array.length)];
 
+function shuffle(array){
+ const result=[...array];
+
+ for(let i=result.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [result[i],result[j]]=[result[j],result[i]];
+ }
+
+ return result;
+}
+
 
 /* =================================
-   4. ПРАВИЛЬНОЕ НАПИСАНИЕ НОТ
+   4. НОТНАЯ ЗАПИСЬ
 ================================= */
 
 function naturalMidi(letter,octave){
-
  return 12*(octave+1)+natural[letter];
-
 }
 
 function spellInterval(root,octave,interval){
@@ -376,19 +377,15 @@ function spellInterval(root,octave,interval){
   secondMidi,
 
   first:{
-   key:letters[root]+"/"+octave,
-   acc:0,
-   octave
+   key:letters[root]+"/"+octave
   },
 
   second:{
    key:letters[targetLetter]+"/"+targetOctave,
-   acc:accidental,
-   octave:targetOctave
+   acc:accidental
   }
 
  };
-
 }
 
 
@@ -401,7 +398,6 @@ function makeQuestion(){
  const pool=stages[stageIndex].items;
 
  const index=random(pool);
-
  const interval=intervals[index];
 
  const root=random([0,1,2,3,4,5,6]);
@@ -409,19 +405,16 @@ function makeQuestion(){
  const spelling=spellInterval(root,4,interval);
 
  current={
-
   index,
   interval,
-
   first:spelling.firstMidi,
   second:spelling.secondMidi,
-
   firstNote:spelling.first,
   secondNote:spelling.second
-
  };
 
  answered=false;
+ isPlaying=false;
 
  $("answers").style.display="none";
  $("answers").innerHTML="";
@@ -432,16 +425,16 @@ function makeQuestion(){
  $("nextButton").style.display="none";
 
  $("playButton").disabled=false;
+ $("playButton").textContent="▶ Прослушать интервал";
 
  $("loading").textContent="";
 
  updateInfo();
-
 }
 
 
 /* =================================
-   6. НАДЁЖНОЕ ВОСПРОИЗВЕДЕНИЕ ЗВУКА
+   6. СОЗДАНИЕ АУДИОКОНТЕКСТА
 ================================= */
 
 function getAudioContext(){
@@ -449,30 +442,32 @@ function getAudioContext(){
  if(!audioContext){
 
   const AudioClass=
-   window.AudioContext || window.webkitAudioContext;
+   window.AudioContext ||
+   window.webkitAudioContext;
 
   if(!AudioClass){
    throw new Error("Браузер не поддерживает воспроизведение звука.");
   }
 
   audioContext=new AudioClass();
-
  }
 
  return audioContext;
-
 }
 
+
+/* =================================
+   7. ВОСПРОИЗВЕДЕНИЕ ОДНОЙ НОТЫ
+================================= */
 
 function playNote(midi,startTime,duration){
 
  const ctx=getAudioContext();
 
  const frequency=
-  440*Math.pow(2,(midi-69)/12);
+  40*Math.pow(2,(midi-69)/12);
 
  const oscillator=ctx.createOscillator();
-
  const gain=ctx.createGain();
 
  oscillator.type="triangle";
@@ -484,29 +479,40 @@ function playNote(midi,startTime,duration){
  gain.gain.setValueAtTime(0.0001,startTime);
 
  gain.gain.linearRampToValueAtTime(
- 0.22,startTime+0.025
+  0.16,
+  startTime+0.04
+ );
+
+ gain.gain.setValueAtTime(
+  0.16,
+  startTime+duration-0.08
  );
 
  gain.gain.exponentialRampToValueAtTime(
-  0.0001,startTime+duration
+  0.0001,
+  startTime+duration
  );
 
  oscillator.connect(gain);
-
  gain.connect(ctx.destination);
 
  oscillator.start(startTime);
-
- oscillator.stop(startTime+duration+0.05);
-
+ oscillator.stop(startTime+duration+0.02);
 }
 
 
+/* =================================
+   8. ПРОСЛУШИВАНИЕ ИНТЕРВАЛА
+================================= */
+
 async function playInterval(){
 
- if(!current || answered)return;
+ if(!current || isPlaying || answered)return;
 
- $("loading").textContent="";
+ isPlaying=true;
+
+ $("playButton").disabled=true;
+ $("loading").textContent="Слушаем интервал...";
 
  try{
 
@@ -516,209 +522,110 @@ async function playInterval(){
    await ctx.resume();
   }
 
-  const now=ctx.currentTime+0.08;
+  const start=ctx.currentTime+0.1;
 
-  playNote(current.first,now,0.8);
+  // Первая нота
+  playNote(current.first,start,0.65);
 
-  playNote(current.second,now+0.95,0.8);
+  // Вторая нота
+  playNote(current.second,start+0.75,0.65);
 
-  $("loading").textContent="Интервал воспроизводится";
+  // Ждём окончания звучания
+  await new Promise(resolve=>setTimeout(resolve,1550));
+
+  if(!answered){
+   showAnswers();
+  }
+
+  $("loading").textContent="Можешь прослушать интервал ещё раз.";
 
  }catch(error){
 
   console.error("Ошибка воспроизведения:",error);
 
   $("loading").textContent=
-   "Не удалось включить звук. Проверь настройки браузера.";
+   "Не удалось воспроизвести звук. Попробуй нажать ещё раз.";
 
- }
+ }finally{
 
-}
+  isPlaying=false;
 
-
-/* =================================
-   7. НОТНАЯ ЗАПИСЬ
-================================= */
-
-function createStaveNote(note){
-
- const VF=Vex.Flow;
-
- return new VF.StaveNote({
-
-  clef:"treble",
-
-  keys:[note.key],
-
-  duration:"q",
-
-  // Для второй октавы штиль вниз.
-  stem_direction:
-   note.octave>=5
-    ?VF.Stem.DOWN
-    :VF.Stem.UP
-
- });
-
-}
-
-
-function addAccidental(note,staveNote){
-
- const VF=Vex.Flow;
-
- const map={
-  1:"#",
-  -1:"b",
-  2:"##",
-  -2:"bb"
- };
-
- if(map[note.acc]){
-
-  staveNote.addModifier(
-   new VF.Accidental(map[note.acc]),
-   0
-  );
-
- }
-
-}
-
-
-function showNotation(){
-
- try{
-
-  const VF=Vex.Flow;
-
-  $("notation").innerHTML="";
-
-  const renderer=new VF.Renderer(
-   $("notation"),
-   VF.Renderer.Backends.SVG
-  );
-
-  renderer.resize(470,190);
-
-  const context=renderer.getContext();
-
-  const stave=new VF.Stave(15,35,435);
-
-  stave.addClef("treble");
-
-  stave.setContext(context).draw();
-
-  const n1=createStaveNote(current.firstNote);
-
-  const n2=createStaveNote(current.secondNote);
-
-  addAccidental(current.firstNote,n1);
-
-  addAccidental(current.secondNote,n2);
-
-  const voice=new VF.Voice({
-
-   num_beats:2,
-   beat_value:4
-
-  });
-
-  voice.addTickables([n1,n2]);
-
-  new VF.Formatter()
-   .joinVoices([voice])
-   .format([voice],345);
-
-  voice.draw(context,stave);
-
- }catch(error){
-
-  console.error("Ошибка нотной записи:",error);
-
-  $("notation").textContent=
-   "Не удалось отобразить нотную запись. Проверь подключение к интернету.";
-
- }
-
-}
-
-
-/* =================================
-   8. ВАРИАНТЫ ОТВЕТОВ
-================================= */
-
-function showAnswers(){
-
- const pool=stages[stageIndex].items;
-
- let choices=[current.index];
-
- while(choices.length<Math.min(4,pool.length)){
-
-  const candidate=random(pool);
-
-  if(!choices.includes(candidate)){
-   choices.push(candidate);
+  if(!answered){
+   $("playButton").disabled=false;
   }
 
  }
 
- choices.sort(()=>Math.random()-0.5);
-
- $("answers").style.display="grid";
-
- choices.forEach(index=>{
-
-  const button=document.createElement("button");
-
-  button.type="button";
-
-  button.className="answer";
-
-  button.textContent=
-   intervals[index].name+
-   " ("+intervals[index].short+")";
-
-  button.addEventListener("click",()=>{
-
-   checkAnswer(index,button);
-
-  });
-
-  $("answers").appendChild(button);
-
- });
-
 }
 
 
 /* =================================
-   9. ПРОВЕРКА ОТВЕТА
+   9. ВАРИАНТЫ ОТВЕТА
+================================= */
+
+function showAnswers(){
+
+ if(answered || !current)return;
+
+ const pool=stages[stageIndex].items;
+
+ let options=shuffle(
+  pool.filter(i=>i!==current.index)
+ );
+
+ options=options.slice(0,3);
+
+ options.push(current.index);
+
+ options=shuffle(options);
+
+ const container=$("answers");
+
+ container.innerHTML="";
+
+ options.forEach(index=>{
+
+  const button=document.createElement("button");
+
+  button.className="answer";
+  button.type="button";
+
+  button.textContent=intervals[index].name;
+
+  button.addEventListener("click",()=>checkAnswer(index,button));
+
+  container.appendChild(button);
+
+ });
+
+ container.style.display="grid";
+}
+
+
+/* =================================
+   10. ПРОВЕРКА ОТВЕТА
 ================================= */
 
 function checkAnswer(index,button){
 
- if(answered)return;
+ if(answered || !current)return;
 
  answered=true;
 
- document.querySelectorAll(".answer").forEach(b=>{
-  b.disabled=true;
- });
+ const buttons=$("answers").querySelectorAll("button");
+
+ buttons.forEach(btn=>btn.disabled=true);
 
  if(index===current.index){
 
   score+=10;
-
   correct++;
-
   stageCorrect++;
 
   button.classList.add("correct");
 
   $("feedback").textContent=
-   "✓ Правильно! Молодец!";
+   "✓ Правильно! Это "+current.interval.name+".";
 
   $("feedback").style.color="#43834b";
 
@@ -728,39 +635,128 @@ function checkAnswer(index,button){
 
   button.classList.add("wrong");
 
-  document.querySelectorAll(".answer").forEach(b=>{
+  buttons.forEach(btn=>{
 
-   if(b.textContent.includes(current.interval.short)){
-    b.classList.add("correct");
+   if(btn.textContent===current.interval.name){
+    btn.classList.add("correct");
    }
 
   });
 
   $("feedback").textContent=
-   "Правильный ответ: "+
-   current.interval.name+
-   " ("+current.interval.short+")";
+   "✗ Неверно. Правильный ответ: "+current.interval.name+".";
 
-  $("feedback").style.color="#a34c4c";
+  $("feedback").style.color="#b34e4e";
 
  }
 
  $("score").textContent=score;
-
  $("correct").textContent=correct;
-
  $("errors").textContent=errors;
 
- showNotation();
- $("nextButton").style.display="inline-block";
+ drawNotation();
 
  $("playButton").disabled=true;
+
+ $("nextButton").style.display="inline-block";
+
+ $("progressBar").style.width=
+  ((question+1)/5*100)+"%";
 
 }
 
 
 /* =================================
-   10. ИНФОРМАЦИЯ О ПРОГРЕССЕ
+   11. НОТНАЯ ЗАПИСЬ VEXFLOW
+================================= */
+
+function drawNotation(){
+
+ const container=$("notation");
+
+ container.innerHTML="";
+
+ if(!window.Vex || !Vex.Flow){
+  container.textContent="Не удалось загрузить нотную запись.";
+  return;
+ }
+
+ try{
+
+  const VF=Vex.Flow;
+
+  const renderer=new VF.Renderer(
+   container,
+   VF.Renderer.Backends.SVG
+  );
+
+  renderer.resize(460,155);
+
+  const context=renderer.getContext();
+
+  const stave=new VF.Stave(15,15,425);
+
+  stave.addClef("treble");
+  stave.setContext(context);
+  stave.draw();
+  const note1=new VF.StaveNote({
+   keys:[current.firstNote.key],
+   duration:"q",
+   clef:"treble"
+  });
+
+  const note2=new VF.StaveNote({
+   keys:[current.secondNote.key],
+   duration:"q",
+   clef:"treble"
+  });
+
+  const acc=current.secondNote.acc;
+
+  if(acc!==0){
+
+   let symbol="";
+
+   if(acc===1)symbol="#";
+   if(acc===-1)symbol="b";
+   if(acc===2)symbol="##";
+   if(acc===-2)symbol="bb";
+
+   if(symbol){
+    note2.addModifier(
+     new VF.Accidental(symbol),
+     0
+    );
+   }
+
+  }
+
+  const voice=new VF.Voice({
+   num_beats:2,
+   beat_value:4
+  });
+
+  voice.addTickables([note1,note2]);
+
+  new VF.Formatter()
+   .joinVoices([voice])
+   .format([voice],300);
+
+  voice.draw(context,stave);
+
+ }catch(error){
+
+  console.error("Ошибка нотной записи:",error);
+
+  container.textContent="Ошибка отображения нот.";
+
+ }
+
+}
+
+
+/* =================================
+   12. ИНФОРМАЦИЯ О ПРОГРЕССЕ
 ================================= */
 
 function updateInfo(){
@@ -779,7 +775,7 @@ function updateInfo(){
 
 
 /* =================================
-   11. СЛЕДУЮЩЕЕ ЗАДАНИЕ
+   13. СЛЕДУЮЩЕЕ ЗАДАНИЕ
 ================================= */
 
 function nextQuestion(){
@@ -823,34 +819,38 @@ function nextQuestion(){
   }
 
   question=0;
-
   stageCorrect=0;
 
  }
 
  makeQuestion();
-
 }
 
 
 /* =================================
-   12. КНОПКИ И ЗАПУСК
+   14. КНОПКИ
 ================================= */
 
-$("playButton").addEventListener("click",async function(){
+// Прослушивание и повторное прослушивание
 
- if(!current || answered)return;
+$("playButton").addEventListener("click",function(){
 
- await playInterval();
-
- showAnswers();
+ playInterval();
 
 });
 
-$("nextButton").addEventListener("click",nextQuestion);
+// Следующее задание
+
+$("nextButton").addEventListener("click",function(){
+
+ nextQuestion();
+
+});
 
 
-// Запуск игры
+/* =================================
+   15. ЗАПУСК
+================================= */
 
 makeQuestion();
 
