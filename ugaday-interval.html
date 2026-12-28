@@ -4,37 +4,170 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Угадай интервал — Музыкальная лаборатория</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/tone/15.1.22/Tone.js"></script>
+
 <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.3/build/cjs/vexflow.js"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:25px 15px;background:#f8f5ef;color:#1d2942;font-family:Arial,sans-serif;text-align:center}
+
+body{
+ margin:0;
+ padding:25px 15px;
+ background:#f8f5ef;
+ color:#1d2942;
+ font-family:Arial,sans-serif;
+ text-align:center;
+}
+
 h1,h2{font-family:Georgia,serif}
+
 header{margin-bottom:25px}
 .logo{font-size:42px}
+
 h1{font-size:36px;margin:8px}
+
 .subtitle{color:#777}
-.container{max-width:900px;margin:auto}
-.topbar{text-align:left;margin-bottom:15px}
-.back{display:inline-block;background:#e9e5d9;color:#17233c;text-decoration:none;padding:12px 18px;border-radius:14px}
-.card{background:#fffefa;border-radius:25px;padding:28px;margin-bottom:20px;box-shadow:0 5px 25px #17233c0c}
-.info,.stats{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-.pill,.stat{background:#e9e5d9;border-radius:25px;padding:11px 16px;font-size:14px}
-.progress{height:9px;background:#e5e1d5;border-radius:10px;margin:25px 0;overflow:hidden}
-.progress div{height:100%;background:#c59b4a;width:0}
-button{border:0;border-radius:15px;padding:14px 22px;font-size:16px;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
-.primary{background:#17233c;color:white}
-.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:620px;margin:25px auto}
-.answer{background:#f0ede5;color:#17233c;border:2px solid transparent}
-.answer:hover:not(:disabled){border-color:#c59b4a}
-.answer.correct{background:#dcebdc;border-color:#5a9a62}
-.answer.wrong{background:#f5dddd;border-color:#c36b6b}
-#feedback{min-height:30px;font-weight:bold;margin:15px}
-#notation{max-width:500px;margin:20px auto;overflow:hidden}
-#nextButton{display:none;margin:20px auto}
-#loading{font-size:13px;color:#777;min-height:18px}
-footer{color:#777;font-size:13px;margin:25px}
+
+.container{
+ max-width:900px;
+ margin:auto;
+}
+
+.topbar{
+ text-align:left;
+ margin-bottom:15px;
+}
+
+.back{
+ display:inline-block;
+ background:#e9e5d9;
+ color:#17233c;
+ text-decoration:none;
+ padding:12px 18px;
+ border-radius:14px;
+ font-weight:bold;
+}
+
+.back:hover{background:#ddd5c5}
+
+.card{
+ background:#fffefa;
+ border-radius:25px;
+ padding:28px;
+ margin-bottom:20px;
+ box-shadow:0 5px 25px rgba(23,35,60,.06);
+}
+
+.info,.stats{
+ display:flex;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:10px;
+}
+
+.pill,.stat{
+ background:#e9e5d9;
+ border-radius:25px;
+ padding:11px 16px;
+ font-size:14px;
+}
+
+.progress{
+ height:9px;
+ background:#e5e1d5;
+ border-radius:10px;
+ margin:25px 0;
+ overflow:hidden;
+}
+
+#progressBar{
+ height:100%;
+ background:#c59b4a;
+ width:0%;
+ transition:width .3s;
+}
+
+button{
+ border:0;
+ border-radius:15px;
+ padding:14px 22px;
+ font-size:16px;
+ cursor:pointer;
+ transition:.2s;
+}
+
+button:disabled{
+ opacity:.5;
+ cursor:not-allowed;
+}
+
+.primary{
+ background:#17233c;
+ color:white;
+}
+
+.primary:hover:not(:disabled){
+ background:#304363;
+}
+
+.answers{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+ max-width:620px;
+ margin:25px auto;
+}
+
+.answer{
+ background:#f0ede5;
+ color:#17233c;
+ border:2px solid transparent;
+}
+
+.answer:hover:not(:disabled){
+ border-color:#c59b4a;
+}
+
+.answer.correct{
+ background:#dcebdc;
+ border-color:#5a9a62;
+}
+
+.answer.wrong{
+ background:#f5dddd;
+ border-color:#c36b6b;
+}
+
+#feedback{
+ min-height:30px;
+ font-weight:bold;
+ margin:15px;
+}
+
+#notation{
+ max-width:500px;
+ margin:20px auto;
+ overflow-x:auto;
+}
+
+#nextButton{
+ display:none;
+ margin:20px auto;
+}
+
+#loading{
+ font-size:13px;
+ color:#777;
+ min-height:20px;
+}
+
+footer{
+ color:#777;
+ font-size:13px;
+ margin:25px;
+ line-height:1.8;
+}
+
 @media(max-width:550px){
  .card{padding:20px 12px}
  .answers{grid-template-columns:1fr}
@@ -43,363 +176,685 @@ footer{color:#777;font-size:13px;margin:25px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">🎵  </div>
-<h1>Угадай интервал</h1>
-<div class="subtitle">Музыкальная лаборатория · Тренировка слуха</div>
+ <div class="logo">🎵</div>
+ <h1>Угадай интервал</h1>
+ <div class="subtitle">
+  Музыкальная лаборатория · Тренировка слуха
+ </div>
 </header>
 
 <div class="container">
-<div class="topbar">
-<a class="back" href="../index.html">← На главную</a>
-</div>
 
-<section class="card">
-<div class="info">
-<span class="pill" id="stage">Этап 1</span>
-<span class="pill">Баллы: <b id="score">0</b></span>
-<span class="pill" id="task">Задание: 1 / 5</span>
-</div>
+ <div class="topbar">
+  <a class="back" href="./index.html">← На главную</a>
+ </div>
 
-<div class="progress"><div id="progressBar"></div></div>
+ <section class="card">
 
-<h2>Какой интервал ты слышишь?</h2>
-<p class="subtitle">Слушай внимательно. Нотная запись появится после ответа.</p>
+  <div class="info">
+   <span class="pill" id="stage">Этап 1</span>
+   <span class="pill">Баллы: <b id="score">0</b></span>
+   <span class="pill" id="task">Задание: 1 / 5</span>
+  </div>
 
-<button class="primary" id="playButton">▶ Прослушать интервал</button>
+  <div class="progress">
+   <div id="progressBar"></div>
+  </div>
 
-<div class="answers" id="answers" style="display:none"></div>
-<div id="feedback"></div>
-<div id="notation"></div>
+  <h2>Какой интервал ты слышишь?</h2>
 
-<button class="primary" id="nextButton">Следующее задание →</button>
-<div id="loading"></div>
-</section>
+  <p class="subtitle">
+   Слушай внимательно. Нотная запись появится после ответа.
+  </p>
 
-<section class="card">
-<h2>Твоя тренировка</h2>
-<div class="stats">
-<span class="stat">Правильно: <b id="correct">0</b></span>
-<span class="stat">Ошибки: <b id="errors">0</b></span>
-</div>
-<p class="subtitle">Для перехода на следующий уровень нужно правильно ответить на все пять заданий.</p>
-</section>
+  <button class="primary" id="playButton" type="button">
+   ▶ Прослушать интервал
+  </button>
 
-<footer>
-Музыкальная лаборатория · Сольфеджио
-<br><br>
-<a class="back" href="../index.html">← Вернуться на главную</a>
-</footer>
+  <div class="answers" id="answers" style="display:none"></div>
+
+  <div id="feedback"></div>
+
+  <div id="notation"></div>
+
+  <button class="primary" id="nextButton" type="button">
+   Следующее задание →
+  </button>
+
+  <div id="loading"></div>
+
+ </section>
+
+ <section class="card">
+
+  <h2>Твоя тренировка</h2>
+
+  <div class="stats">
+   <span class="stat">
+    Правильно: <b id="correct">0</b>
+   </span>
+
+   <span class="stat">
+    Ошибки: <b id="errors">0</b>
+   </span>
+  </div>
+
+  <p class="subtitle">
+   Для перехода на следующий уровень нужно правильно
+   ответить на все пять заданий.
+  </p>
+
+ </section>
+
+ <footer>
+  Музыкальная лаборатория · Сольфеджио
+  <br><br>
+  <a class="back" href="./index.html">← Вернуться на главную</a>
+ </footer>
+
 </div>
 
 <script>
 "use strict";
 
-// Интервалы. Примы в игре не используются.
+/* =================================
+   1. ИНТЕРВАЛЫ
+================================= */
 
-const intervals=[
-{name:"Малая секунда",short:"м.2",semi:1,steps:1},
-{name:"Большая секунда",short:"б.2",semi:2,steps:1},
-{name:"Малая терция",short:"м.3",semi:3,steps:2},
-{name:"Большая терция",short:"б.3",semi:4,steps:2},
-{name:"Чистая кварта",short:"ч.4",semi:5,steps:3},
-{name:"Увеличенная кварта",short:"ув.4",semi:6,steps:3},
+const intervals = [
+
+ {name:"Малая секунда",short:"м.2",semi:1,steps:1},
+ {name:"Большая секунда",short:"б.2",semi:2,steps:1},
+ {name:"Увеличенная секунда",short:"ув.2",semi:3,steps:1},
+
+ {name:"Малая терция",short:"м.3",semi:3,steps:2},
+ {name:"Большая терция",short:"б.3",semi:4,steps:2},
+
+ {name:"Чистая кварта",short:"ч.4",semi:5,steps:3},
+ {name:"Увеличенная кварта",short:"ув.4",semi:6,steps:3},
+
  {name:"Уменьшенная квинта",short:"ум.5",semi:6,steps:4},
-{name:"Чистая квинта",short:"ч.5",semi:7,steps:4},
-{name:"Малая секста",short:"м.6",semi:8,steps:5},
-{name:"Большая секста",short:"б.6",semi:9,steps:5},
-{name:"Малая септима",short:"м.7",semi:10,steps:6},
-{name:"Большая септима",short:"б.7",semi:11,steps:6},
-{name:"Чистая октава",short:"ч.8",semi:12,steps:7}
+ {name:"Чистая квинта",short:"ч.5",semi:7,steps:4},
+
+ {name:"Малая секста",short:"м.6",semi:8,steps:5},
+ {name:"Большая секста",short:"б.6",semi:9,steps:5},
+
+ {name:"Малая септима",short:"м.7",semi:10,steps:6},
+ {name:"Большая септима",short:"б.7",semi:11,steps:6},
+
+ {name:"Чистая октава",short:"ч.8",semi:12,steps:7}
+
 ];
 
-const stages=[
-{name:"Начальный",items:[0,1,2,3,7]},
-{name:"Средний",items:[0,1,2,3,4,7,8,9]},
-{name:"Продвинутый",items:[0,1,2,3,4,5,6,7,8,9,10,11,12]}
+
+/* =================================
+   2. УРОВНИ
+================================= */
+
+const stages = [
+
+ {
+  name:"Начальный",
+  items:[0,1,3,4,8]
+ },
+
+ {
+  name:"Средний",
+  items:[0,1,2,3,4,5,8,9]
+ },
+
+ {
+  name:"Продвинутый",
+  items:[...Array(14).keys()]
+ }
+
 ];
+
+
+/* =================================
+   3. ПЕРЕМЕННЫЕ
+================================= */
 
 const letters=["c","d","e","f","g","a","b"];
+
 const natural=[0,2,4,5,7,9,11];
 
-let stageIndex=0,question=0,score=0,correct=0,errors=0;
-let stageCorrect=0,current=null,answered=false;
-let sampler=null,synth=null;
+let stageIndex=0;
+let question=0;
+
+let score=0;
+let correct=0;
+let errors=0;
+let stageCorrect=0;
+
+let current=null;
+let answered=false;
+
+let audioContext=null;
 
 const $=id=>document.getElementById(id);
-const random=a=>a[Math.floor(Math.random()*a.length)];
+
+const random=array=>
+ array[Math.floor(Math.random()*array.length)];
+
+
+/* =================================
+   4. ПРАВИЛЬНОЕ НАПИСАНИЕ НОТ
+================================= */
 
 function naturalMidi(letter,octave){
- return 12*(octave+1)+natural[letter];
-}
 
-// Правильное интервальное написание:
-// сначала определяется ступенная величина,
-// затем количество полутонов и знак альтерации.
+ return 12*(octave+1)+natural[letter];
+
+}
 
 function spellInterval(root,octave,interval){
+
  const targetAbs=root+interval.steps;
+
  const targetLetter=targetAbs%7;
- const targetOctave=octave+Math.floor(targetAbs/7);
+
+ const targetOctave=
+  octave+Math.floor(targetAbs/7);
 
  const firstMidi=naturalMidi(root,octave);
- const targetNatural=naturalMidi(targetLetter,targetOctave);
+
+ const targetNatural=
+  naturalMidi(targetLetter,targetOctave);
+
  const secondMidi=firstMidi+interval.semi;
 
- return{
+ const accidental=secondMidi-targetNatural;
+
+ return {
+
   firstMidi,
   secondMidi,
-  first:{key:letters[root]+"/"+octave,acc:0,octave},
+
+  first:{
+   key:letters[root]+"/"+octave,
+   acc:0,
+   octave
+  },
+
   second:{
    key:letters[targetLetter]+"/"+targetOctave,
-   acc:secondMidi-targetNatural,
+   acc:accidental,
    octave:targetOctave
   }
+
  };
+
 }
 
+
+/* =================================
+   5. СОЗДАНИЕ ЗАДАНИЯ
+================================= */
+
 function makeQuestion(){
+
  const pool=stages[stageIndex].items;
+
  const index=random(pool);
+
  const interval=intervals[index];
 
  const root=random([0,1,2,3,4,5,6]);
+
  const spelling=spellInterval(root,4,interval);
 
  current={
-  index,interval,
+
+  index,
+  interval,
+
   first:spelling.firstMidi,
   second:spelling.secondMidi,
+
   firstNote:spelling.first,
   secondNote:spelling.second
+
  };
 
  answered=false;
+
  $("answers").style.display="none";
  $("answers").innerHTML="";
+
  $("notation").innerHTML="";
  $("feedback").textContent="";
+
  $("nextButton").style.display="none";
+
  $("playButton").disabled=false;
+
  $("loading").textContent="";
+
  updateInfo();
+
 }
 
-function createAudio(){
- if(sampler)return;
 
- sampler=new Tone.Sampler({
-  urls:{
-   "C4":"C4.mp3",
-   "D#4":"Ds4.mp3",
-   "F#4":"Fs4.mp3",
-   "A4":"A4.mp3",
-   "C5":"C5.mp3",
-   "D#5":"Ds5.mp3",
-   "F#5":"Fs5.mp3",
-   "A5":"A5.mp3"
-  },
-  baseUrl:"https://tonejs.github.io/audio/salamander/"
- }).toDestination();
+/* =================================
+   6. НАДЁЖНОЕ ВОСПРОИЗВЕДЕНИЕ ЗВУКА
+================================= */
 
- synth=new Tone.PolySynth(Tone.Synth,{
-  oscillator:{type:"triangle"},
-  envelope:{attack:.02,decay:.5,sustain:.15,release:1}
- }).toDestination();
+function getAudioContext(){
+
+ if(!audioContext){
+
+  const AudioClass=
+   window.AudioContext || window.webkitAudioContext;
+
+  if(!AudioClass){
+   throw new Error("Браузер не поддерживает воспроизведение звука.");
+  }
+
+  audioContext=new AudioClass();
+
+ }
+
+ return audioContext;
+
 }
+
+
+function playNote(midi,startTime,duration){
+
+ const ctx=getAudioContext();
+
+ const frequency=
+  440*Math.pow(2,(midi-69)/12);
+
+ const oscillator=ctx.createOscillator();
+
+ const gain=ctx.createGain();
+
+ oscillator.type="triangle";
+
+ oscillator.frequency.setValueAtTime(
+  frequency,startTime
+ );
+
+ gain.gain.setValueAtTime(0.0001,startTime);
+
+ gain.gain.linearRampToValueAtTime(
+ 0.22,startTime+0.025
+ );
+
+ gain.gain.exponentialRampToValueAtTime(
+  0.0001,startTime+duration
+ );
+
+ oscillator.connect(gain);
+
+ gain.connect(ctx.destination);
+
+ oscillator.start(startTime);
+
+ oscillator.stop(startTime+duration+0.05);
+
+}
+
 
 async function playInterval(){
- if(!current||answered)return;
 
- $("playButton").disabled=true;
- $("loading").textContent="Подготовка звучания...";
+ if(!current || answered)return;
+
+ $("loading").textContent="";
 
  try{
-  await Tone.start();
-  createAudio();
 
-  const first=Tone.Frequency(current.first,"midi").toNote();
-  const second=Tone.Frequency(current.second,"midi").toNote();
-  const now=Tone.now();
+  const ctx=getAudioContext();
 
-  sampler.triggerAttackRelease(first,"1n",now);
-  sampler.triggerAttackRelease(second,"1n",now+1.15);
-
-  $("loading").textContent="";
- }catch(e){
-  console.warn(e);
-  try{
-   createAudio();
-   const now=Tone.now();
-   synth.triggerAttackRelease(Tone.Frequency(current.first,"midi").toNote(),"1n",now);
-   synth.triggerAttackRelease(Tone.Frequency(current.second,"midi").toNote(),"1n",now+1.15);
-   $("loading").textContent="";
-  }catch(err){
-   $("loading").textContent="Не удалось запустить звук. Попробуй ещё раз.";
+  if(ctx.state==="suspended"){
+   await ctx.resume();
   }
+
+  const now=ctx.currentTime+0.08;
+
+  playNote(current.first,now,0.8);
+
+  playNote(current.second,now+0.95,0.8);
+
+  $("loading").textContent="Интервал воспроизводится";
+
+ }catch(error){
+
+  console.error("Ошибка воспроизведения:",error);
+
+  $("loading").textContent=
+   "Не удалось включить звук. Проверь настройки браузера.";
+
  }
- $("playButton").disabled=false;
+
 }
 
-function addAccidental(note,staveNote){
- const map={1:"#",-1:"b",2:"##",-2:"bb"};
- if(map[note.acc]) {
-  staveNote.addModifier(new Vex.Flow.Accidental(map[note.acc]),0);
- }
-}
+
+/* =================================
+   7. НОТНАЯ ЗАПИСЬ
+================================= */
 
 function createStaveNote(note){
- return new Vex.Flow.StaveNote({
-  clef:"treble",
-  keys:[note.key],
-  duration:"q",
-  // Вторая октава: штиль вниз.
-  stem_direction:note.octave>=5
-   ?Vex.Flow.Stem.DOWN
-   :Vex.Flow.Stem.UP
- });
-}
-function showNotation(){
+
  const VF=Vex.Flow;
- $("notation").innerHTML="";
 
- const renderer=new VF.Renderer(
-  $("notation"),VF.Renderer.Backends.SVG
- );
- renderer.resize(470,190);
+ return new VF.StaveNote({
 
- const context=renderer.getContext();
- const stave=new VF.Stave(15,35,435);
- stave.addClef("treble");
- stave.setContext(context).draw();
+  clef:"treble",
 
- const n1=createStaveNote(current.firstNote);
- const n2=createStaveNote(current.secondNote);
+  keys:[note.key],
 
- addAccidental(current.firstNote,n1);
- addAccidental(current.secondNote,n2);
+  duration:"q",
 
- const voice=new VF.Voice({
-  num_beats:2,
-  beat_value:4
+  // Для второй октавы штиль вниз.
+  stem_direction:
+   note.octave>=5
+    ?VF.Stem.DOWN
+    :VF.Stem.UP
+
  });
 
- voice.addTickables([n1,n2]);
-
- new VF.Formatter()
-  .joinVoices([voice])
-  .format([voice],345);
-
- voice.draw(context,stave);
 }
+
+
+function addAccidental(note,staveNote){
+
+ const VF=Vex.Flow;
+
+ const map={
+  1:"#",
+  -1:"b",
+  2:"##",
+  -2:"bb"
+ };
+
+ if(map[note.acc]){
+
+  staveNote.addModifier(
+   new VF.Accidental(map[note.acc]),
+   0
+  );
+
+ }
+
+}
+
+
+function showNotation(){
+
+ try{
+
+  const VF=Vex.Flow;
+
+  $("notation").innerHTML="";
+
+  const renderer=new VF.Renderer(
+   $("notation"),
+   VF.Renderer.Backends.SVG
+  );
+
+  renderer.resize(470,190);
+
+  const context=renderer.getContext();
+
+  const stave=new VF.Stave(15,35,435);
+
+  stave.addClef("treble");
+
+  stave.setContext(context).draw();
+
+  const n1=createStaveNote(current.firstNote);
+
+  const n2=createStaveNote(current.secondNote);
+
+  addAccidental(current.firstNote,n1);
+
+  addAccidental(current.secondNote,n2);
+
+  const voice=new VF.Voice({
+
+   num_beats:2,
+   beat_value:4
+
+  });
+
+  voice.addTickables([n1,n2]);
+
+  new VF.Formatter()
+   .joinVoices([voice])
+   .format([voice],345);
+
+  voice.draw(context,stave);
+
+ }catch(error){
+
+  console.error("Ошибка нотной записи:",error);
+
+  $("notation").textContent=
+   "Не удалось отобразить нотную запись. Проверь подключение к интернету.";
+
+ }
+
+}
+
+
+/* =================================
+   8. ВАРИАНТЫ ОТВЕТОВ
+================================= */
 
 function showAnswers(){
+
  const pool=stages[stageIndex].items;
+
  let choices=[current.index];
 
  while(choices.length<Math.min(4,pool.length)){
+
   const candidate=random(pool);
-  if(!choices.includes(candidate))choices.push(candidate);
+
+  if(!choices.includes(candidate)){
+   choices.push(candidate);
+  }
+
  }
 
- choices.sort(()=>Math.random()-.5);
+ choices.sort(()=>Math.random()-0.5);
+
  $("answers").style.display="grid";
 
  choices.forEach(index=>{
+
   const button=document.createElement("button");
+
+  button.type="button";
+
   button.className="answer";
-  button.textContent=intervals[index].name+
+
+  button.textContent=
+   intervals[index].name+
    " ("+intervals[index].short+")";
-  button.addEventListener("click",()=>checkAnswer(index,button));
+
+  button.addEventListener("click",()=>{
+
+   checkAnswer(index,button);
+
+  });
+
   $("answers").appendChild(button);
+
  });
+
 }
 
+
+/* =================================
+   9. ПРОВЕРКА ОТВЕТА
+================================= */
+
 function checkAnswer(index,button){
+
  if(answered)return;
+
  answered=true;
 
- document.querySelectorAll(".answer").forEach(b=>b.disabled=true);
+ document.querySelectorAll(".answer").forEach(b=>{
+  b.disabled=true;
+ });
 
  if(index===current.index){
+
   score+=10;
+
   correct++;
+
   stageCorrect++;
+
   button.classList.add("correct");
-  $("feedback").textContent="✓ Правильно! Молодец!";
+
+  $("feedback").textContent=
+   "✓ Правильно! Молодец!";
+
   $("feedback").style.color="#43834b";
+
  }else{
+
   errors++;
+
   button.classList.add("wrong");
 
   document.querySelectorAll(".answer").forEach(b=>{
+
    if(b.textContent.includes(current.interval.short)){
     b.classList.add("correct");
    }
+
   });
 
   $("feedback").textContent=
-   "Правильный ответ: "+current.interval.name+
+   "Правильный ответ: "+
+   current.interval.name+
    " ("+current.interval.short+")";
+
   $("feedback").style.color="#a34c4c";
+
  }
 
  $("score").textContent=score;
+
  $("correct").textContent=correct;
+
  $("errors").textContent=errors;
 
  showNotation();
- $("nextButton").style.display="block";
+ $("nextButton").style.display="inline-block";
+
  $("playButton").disabled=true;
+
 }
+
+
+/* =================================
+   10. ИНФОРМАЦИЯ О ПРОГРЕССЕ
+================================= */
 
 function updateInfo(){
+
  $("stage").textContent=
-  "Этап "+(stageIndex+1)+" · "+stages[stageIndex].name;
- $("task").textContent="Задание: "+(question+1)+" / 5";
- $("progressBar").style.width=(question/5*100)+"%";
+  "Этап "+(stageIndex+1)+
+  " · "+stages[stageIndex].name;
+
+ $("task").textContent=
+  "Задание: "+(question+1)+" / 5";
+
+ $("progressBar").style.width=
+  (question/5*100)+"%";
+
 }
 
+
+/* =================================
+   11. СЛЕДУЮЩЕЕ ЗАДАНИЕ
+================================= */
+
 function nextQuestion(){
+
  if(!answered)return;
 
  question++;
 
  if(question>=5){
+
   if(stageCorrect===5){
+
    if(stageIndex<stages.length-1){
+
     alert("Отлично! Следующий уровень!");
+
     stageIndex++;
+
    }else{
+
     alert("Поздравляем! Все уровни пройдены!");
+
     stageIndex=0;
-    score=0;correct=0;errors=0;
+
+    score=0;
+    correct=0;
+    errors=0;
+
     $("score").textContent=0;
     $("correct").textContent=0;
     $("errors").textContent=0;
+
    }
+
   }else{
-   alert("Для перехода нужно правильно ответить на все 5 заданий. Попробуй ещё раз!");
+
+   alert(
+    "Для перехода нужно правильно ответить на все пять заданий. Попробуй ещё раз!"
+   );
+
   }
 
   question=0;
+
   stageCorrect=0;
+
  }
 
  makeQuestion();
+
 }
 
-$("playButton").addEventListener("click",async()=>{
- if(!current||answered)return;
+
+/* =================================
+   12. КНОПКИ И ЗАПУСК
+================================= */
+
+$("playButton").addEventListener("click",async function(){
+
+ if(!current || answered)return;
+
  await playInterval();
+
  showAnswers();
+
 });
 
 $("nextButton").addEventListener("click",nextQuestion);
 
+
+// Запуск игры
+
 makeQuestion();
+
 </script>
+
 </body>
-</html> 
+</html>
