@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сольфеджио — 1 класс</title>
+<style>
+:root{
+ --bg:#f8f5ef;
+ --navy:#17233c;
+ --text:#1d2942;
+ --gold:#c59b4a;
+ --white:#fffefa;
+ --muted:#747b88;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,sans-serif;
+ line-height:1.6;
+}
+header{
+ background:var(--navy);
+ color:white;
+ padding:22px 6%;
+}
+header a{
+ color:#ead9b5;
+ text-decoration:none;
+}
+main{
+ max-width:1000px;
+ margin:auto;
+ padding:45px 22px 70px;
+}
+h1,h2{
+ font-family:Georgia,serif;
+ color:var(--navy);
+}
+h1{
+ font-size:clamp(34px,5vw,48px);
+ text-align:center;
+ margin:10px 0;
+}
+.subtitle{
+ text-align:center;
+ color:var(--muted);
+ margin-bottom:40px;
+}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:24px;
+}
+.card{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ min-height:270px;
+ padding:30px 22px;
+ background:var(--white);
+ border:1px solid #eee6d8;
+ border-radius:24px;
+ text-decoration:none;
+ color:var(--text);
+ box-shadow:0 7px 22px rgba(23,35,60,.06);
+ transition:.2s;
+}
+.card:hover{
+ transform:translateY(-5px);
+ border-color:var(--gold);
+ box-shadow:0 12px 28px rgba(23,35,60,.12);
+}
+.icon{font-size:58px;margin-bottom:15px}
+.card h2{
+ font-size:26px;
+ margin:5px 0 10px;
+}
+.card p{
+ color:var(--muted);
+ margin:0;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:var(--muted);
+ font-size:13px;
+}
+@media(max-width:600px){
+ .cards{grid-template-columns:1fr}
+ .card{min-height:220px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <a href="index.html">← Все классы сольфеджио</a>
+</header>
+
+<main>
+ <h1>1 класс</h1>
+ <p class="subtitle">Музыкальная лаборатория · Сольфеджио</p>
+
+ <div class="cards">
+
+  <a class="card" href="../theory/class-1.html">
+   <div class="icon">📖  </div>
+   <h2>Теория</h2>
+   <p>Правила, определения и изучение музыкальной грамоты</p>
+  </a>
+
+  <a class="card" href="../theory/exercises/class-1.html">
+   <div class="icon">🎮  </div>
+   <h2>Интерактивные упражнения</h2>
+   <p>Игры, тренажёры и задания для закрепления знаний</p>
+  </a>
+
+ </div>
+</main>
+
+<footer>
+ Музыкальная лаборатория · Сольфеджио
+</footer>
+
+</body>
+</html>
